@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-11-30) · Modern algebra note
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-38 | complete | Publish the owner's introductory algebra article in Notes. | Preserve its original date, explanatory sequence, and two figures. Remove personal identifiers and account links, strip image metadata, and clarify the real multiplication group and bijection examples. Add the Mathematics tag and a reviewed context summary, then update Home. |
+
 ## Maintenance (2026-11-20) · Board and avatar documentation
 
 | ID | Status | Task | Acceptance criteria |

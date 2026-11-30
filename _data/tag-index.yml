@@ -18,6 +18,8 @@
   key: Data-Science
 - label: Statistics
   key: Statistics
+- label: Mathematics
+  key: Mathematics
 - label: Machine Learning
   key: Machine-Learning
 - label: Big Data Analyst

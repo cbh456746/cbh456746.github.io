@@ -4,9 +4,9 @@ title: Home
 description: BH CHOI의 프로젝트, 탐구, 학습과 취향을 담는 개인 기록 공간.
 home_design: garden
 home_current:
-  task_id: M-37
-  updated_on: '2026-11-20'
-  summary: 'Board의 첫 배포 기록을 정리하고, 아바타 예제에 당시와 현재의 OBS 연결 방식을 구분해 적었습니다.'
+  task_id: M-38
+  updated_on: '2026-11-30'
+  summary: '동치관계에서 군의 분류까지 이어지는 대수학 입문 글을 Notes에 정리했습니다.'
 ---
 
 <section class="home-hero" aria-labelledby="home-title">
