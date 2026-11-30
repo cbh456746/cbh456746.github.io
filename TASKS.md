@@ -2,12 +2,6 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
-## Maintenance (2026-12-01) · Keshin2D avatar study
-
-| ID | Status | Task | Acceptance criteria |
-|---|---|---|---|
-| M-39 | complete | Publish the Keshin2D production and motion review in Research. | Document the public repository, before and after checks, and the limits of the local sample. Keep original and derivative assets and recordings private. Link the new study from Home and include reviewed context metadata. |
-
 ## Maintenance (2026-11-30) · Modern algebra note
 
 | ID | Status | Task | Acceptance criteria |
