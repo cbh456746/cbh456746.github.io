@@ -4,9 +4,9 @@ title: Home
 description: BH CHOI의 프로젝트, 탐구, 학습과 취향을 담는 개인 기록 공간.
 home_design: garden
 home_current:
-  task_id: M-46
+  task_id: M-47
   updated_on: '2026-12-07'
-  summary: 'Mesh Avatar Board의 12월 1일·3일·6일 기록에서 카링의 부위 경계, 눈 위치, 옆머리 가림을 수정 전후 사진으로 비교할 수 있습니다.'
+  summary: 'Board에서 블로그 운영 이력을 살펴보세요. AI가 필요한 글을 찾는 방법, STOCK 관심 목록의 제작 과정, 본문에 적용한 첫 슬라이드를 모았습니다.'
 ---
 
 <section class="home-hero" aria-labelledby="home-title">

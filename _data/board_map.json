@@ -1,7 +1,20 @@
 {
   "blog-evolution": {
-    "root": "프로젝트의 목표와 검증 기록을 이어가는 블로그",
+    "root": "다음 작업자가 이어받고 독자가 결과를 확인하는 블로그",
     "groups": [
+      {
+        "title": "방문 집계와 사이트 품질",
+        "tasks": [
+          "blog-live-visit-check",
+          "blog-site-quality-audit"
+        ]
+      },
+      {
+        "title": "AI 검수와 지속 운영",
+        "tasks": [
+          "continuous-operations"
+        ]
+      },
       {
         "title": "Board와 기록 탐색",
         "tasks": [
@@ -11,17 +24,43 @@
           "agent-review",
           "publication-check",
           "workbench-usability-20261105",
-          "board-name-private-boundary-20261105"
-        ]
-      },
-      {
-        "title": "지속 운영",
-        "tasks": [
-          "continuous-operations"
+          "board-name-private-boundary-20261105",
+          "blog-history-source-review"
         ]
       }
     ],
     "days": {
+      "2026-10-03": {
+        "title": "새 에이전트가 블로그를 이어받는 방법",
+        "entries": [
+          {
+            "title": "운영 인수인계서 작성",
+            "text": "글을 어디에 쓰고, 공개 전에 무엇을 확인하고, 배포에 문제가 생기면 어떻게 복구할지 블로그 저장소 한곳에 정리했습니다. 다음 작업자는 이 문서에서 시작합니다."
+          }
+        ]
+      },
+      "2026-10-06": {
+        "title": "Home에 하루 방문 기록 표시",
+        "entries": [
+          {
+            "title": "한국 시간으로 오늘과 최근 7일 보기",
+            "text": "Home에 GoatCounter 방문 추정치를 연결했습니다. 오늘·어제 수치와 최근 일주일의 변화를 보여주고, 집계 시작 전 날짜는 빈 값으로 구분합니다."
+          }
+        ]
+      },
+      "2026-10-30": {
+        "title": "AI가 필요한 글만 찾아 읽도록 개선",
+        "entries": [
+          {
+            "title": "요약에서 원문과 부록으로",
+            "text": "검색어로 글을 찾아 요약과 검증 범위를 먼저 읽고, 필요하면 해당 글의 본문이나 프롬프트 부록을 열 수 있게 했습니다. 글이 많아졌을 때도 이 흐름이 작동하는지 별도의 시험 자료로 확인했습니다.",
+            "link": {
+              "label": "블로그 글 참조 안내",
+              "url": "/context/"
+            }
+          }
+        ]
+      },
       "2026-11-02": {
         "title": "프로젝트 진행 과정을 Board로 공개",
         "entries": [
@@ -36,7 +75,7 @@
         ]
       },
       "2026-11-05": {
-        "title": "사용 안내와 대화 기록 도구 추가",
+        "title": "Board 사용 안내와 STOCK 관심 목록 공개",
         "entries": [
           {
             "title": "사진과 영상으로 보는 작업 자료",
@@ -53,6 +92,84 @@
               "label": "Board 사용법",
               "url": "/workbench/guide/"
             }
+          },
+          {
+            "title": "관심 종목을 찾고 순서 바꾸기",
+            "text": "STOCK에서 검색어를 입력하는 동안 관심 종목을 걸러 보고, 원하는 종목을 위·아래나 맨 아래로 옮길 수 있게 했습니다. 편집한 순서는 해당 브라우저에 저장됩니다.",
+            "figure": {
+              "src": "/assets/images/stock-watchlist-2026-11-05.jpg",
+              "alt": "휴대폰 STOCK 관심 목록의 검색창과 종목 순서 편집 버튼",
+              "caption": "11월 5일 만든 관심 목록의 모바일 화면입니다. 다음 날 공개한 제작 기록에 이 캡처를 실었습니다."
+            },
+            "source": "/play/stock-watchlist-build-log/",
+            "link": {
+              "label": "STOCK 제작기",
+              "url": "/play/stock-watchlist-build-log/"
+            }
+          }
+        ]
+      },
+      "2026-11-09": {
+        "title": "검색엔진에 공개 글 주소 제공",
+        "entries": [
+          {
+            "title": "사이트맵과 수집 경로 공개",
+            "text": "Search Console에서 사이트 소유권을 확인하고, 공개 글 주소를 담은 사이트맵을 배포했습니다. 검색 로봇이 사이트맵을 찾을 수 있는 경로까지 검증했습니다. 실제 검색 결과에 언제 반영되는지는 별도로 확인해야 합니다."
+          }
+        ]
+      },
+      "2026-11-10": {
+        "title": "밝은 화면과 어두운 화면 전환",
+        "entries": [
+          {
+            "title": "페이지를 옮겨도 이어지는 테마",
+            "text": "왼쪽 위의 해·달 버튼으로 밝은 테마와 어두운 테마를 전환할 수 있게 했습니다. 다음 페이지에서도 선택이 유지되고, STOCK 시세 영역의 배경도 함께 바뀝니다."
+          }
+        ]
+      },
+      "2026-11-12": {
+        "title": "브라우저 탭에 Hanasaka 아이콘 적용",
+        "entries": [
+          {
+            "title": "작은 탭에서 블로그 구별하기",
+            "text": "브라우저 탭에 짙은 초록색 바탕과 흰색 H를 사용한 임시 아이콘을 적용했습니다.",
+            "figure": {
+              "src": "/assets/images/favicon-hanasaka.svg",
+              "alt": "짙은 초록색 바탕 위의 흰 글자 H와 오른쪽 위 살구색 점",
+              "caption": "11월 12일 탭에 적용한 아이콘 원본입니다."
+            }
+          }
+        ]
+      },
+      "2026-11-16": {
+        "title": "글 안에서 한 장씩 넘겨 보는 슬라이드",
+        "entries": [
+          {
+            "title": "시즈쿠 리뷰에서 네 장으로 첫 적용",
+            "text": "시즈쿠 리뷰의 첫머리에 요약 슬라이드 네 장을 넣었습니다. 독자가 이전·다음 버튼으로 직접 넘기거나 한 장을 크게 열 수 있습니다.",
+            "figure": {
+              "src": "/assets/images/presentations/shizuku-duplex-review/slide-01.png",
+              "alt": "아이폰 단독 음성 실험과 Shizuku-Duplex 발표를 나란히 비교한 첫 슬라이드",
+              "caption": "뷰어에 실은 실제 첫 장입니다. 리뷰를 열면 네 장을 차례로 읽을 수 있습니다."
+            },
+            "source": "/notes/shizuku-iphone-duplex-review/",
+            "link": {
+              "label": "시즈쿠 리뷰의 슬라이드 열기",
+              "url": "/notes/shizuku-iphone-duplex-review/"
+            }
+          }
+        ]
+      },
+      "2026-11-20": {
+        "title": "운영 문서와 방문 표시 재점검",
+        "entries": [
+          {
+            "title": "현재 운영 절차와 과거 복구 기록 구분",
+            "text": "문서 색인과 데스크톱·모바일 점검 절차를 정리했습니다. Board 초기 배포 때의 복구 기록에는 당시 상황을 명시하고, 지금 문제가 생기면 따를 운영 지침으로 연결했습니다."
+          },
+          {
+            "title": "방문 수 표시와 실제 집계 구분",
+            "text": "공개 통계 응답과 모바일 Home의 숫자 표시를 확인했습니다. 새 방문 한 건이 실제 집계에 반영되기까지의 검증은 남아 있습니다."
           }
         ]
       },
@@ -62,12 +179,37 @@
           {
             "title": "두 가지 탐색 경로",
             "text": "History에서는 여러 날짜의 자료를 열어 비교하고, Goals에서는 목표별 과제와 완료 기준을 펼쳐 볼 수 있습니다.",
+            "figure": {
+              "src": "/assets/images/workbench/workbench-flow.svg",
+              "alt": "프로젝트에서 날짜별 History와 과제별 Goals로 갈라지는 탐색도",
+              "caption": "12월 6일 개편에 맞춰 갱신한 Board 사용 안내 그림입니다."
+            },
+            "source": "/workbench/guide/",
             "link": {
               "label": "새 Board 사용법",
               "url": "/workbench/guide/"
             }
           }
         ]
+      },
+      "2026-12-07": {
+        "title": "작업 기록과 첨부 자료의 출처 대조",
+        "entries": [
+          {
+            "title": "작업한 날짜와 버전에 맞는 자료 연결",
+            "text": "Mesh Avatar 기록에서 같은 프로젝트의 다른 시제품 영상이 섞인 항목을 바로잡았습니다. 작업 보고서와 일치하고 공개 승인을 받은 비교 사진은 해당 날짜에 연결하고, 확인할 수 없는 작업은 글로 남겼습니다."
+          }
+        ]
+      }
+    },
+    "taskVisuals": {
+      "board-history-goals": {
+        "figure": {
+          "src": "/assets/images/workbench/workbench-flow.svg",
+          "alt": "Board에서 날짜별 작업과 목표별 완료 기준을 찾아가는 흐름",
+          "caption": "12월 6일 공개한 두 가지 탐색 경로입니다. 사용법에서 날짜나 과제를 펼치는 방법을 확인할 수 있습니다."
+        },
+        "source": "/workbench/guide/"
       }
     }
   },

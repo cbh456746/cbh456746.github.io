@@ -8,17 +8,29 @@ import { historyDays, goalGroups } from '../js/workbench.js';
 const state = load();
 const maps = load(path.join(ROOT,'_data/board_map.json'));
 
+function pageFor(url) {
+  if (url === '/context/') return path.join(ROOT,'context/index.md');
+  const route = url.match(/^\/(projects|research|notes|play|workbench)\/([a-z0-9-]+)\/$/);
+  assert.ok(route,url);
+  const directory = path.join(ROOT,['workbench','play'].includes(route[1]) ? route[1] : '_'+route[1]);
+  const page = [path.join(directory,route[2]+'.md'),path.join(directory,route[2],'index.html')].find(file => fs.existsSync(file));
+  if (page) return page;
+  if (route[1] === 'play') {
+    const posts = path.join(ROOT,'_posts');
+    for (const name of fs.readdirSync(posts).filter(name => name.endsWith('.md'))) {
+      const file = path.join(posts,name);
+      const header = fs.readFileSync(file,'utf8').split(/^---\s*$/m)[1] ?? '';
+      if (header.split(/\r?\n/).some(line => line.trim() === 'permalink: '+url)) return file;
+    }
+  }
+  assert.fail('Missing public page '+url);
+}
+
 function checkVisual(visual,media) {
   for (const id of visual.media ?? []) assert.ok(media.has(id),id);
   if (visual.caption !== undefined) assert.ok(visual.caption.trim());
   if (visual.source) {
-    const route = visual.source.match(/^\/(projects|research|notes|play|workbench)\/([a-z0-9-]+)\/$/);
-    assert.ok(route,visual.source);
-    const collection = ['play','workbench'].includes(route[1]) ? route[1] : '_'+route[1];
-    const directory = path.join(ROOT,collection);
-    const page = [path.join(directory,route[2]+'.md'),path.join(directory,route[2],'index.html')].find(file => fs.existsSync(file));
-    assert.ok(page,visual.source);
-    const source = fs.readFileSync(page,'utf8');
+    const source = fs.readFileSync(pageFor(visual.source),'utf8');
     const files = (visual.media ?? []).map(id => media.get(id).src);
     if (visual.figure) files.push(visual.figure.src);
     assert.ok(files.length,'An article citation needs an attached visual');
@@ -56,10 +68,7 @@ test('editorial histories and goals point to their own public project, date, ass
         checkVisual(entry,media);
         if (entry.link) {
           assert.ok(entry.link.label.trim());
-          const m = entry.link.url.match(/^\/(research|workbench|projects|notes|play)\/([a-z0-9-]+)\/$/);
-          assert.ok(m,entry.link.url);
-          const source = m[1] === 'workbench' || m[1] === 'play' ? m[1] : '_'+m[1];
-          assert.ok(fs.existsSync(path.join(ROOT,source,m[2]+'.md')) || fs.existsSync(path.join(ROOT,source,m[2],'index.html')),entry.link.url);
+          assert.ok(fs.existsSync(pageFor(entry.link.url)),entry.link.url);
         }
       }
     }

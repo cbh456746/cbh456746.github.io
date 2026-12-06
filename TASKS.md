@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-07) · Blog project timeline
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-47 | complete | Update the blog's own History and Goals. | Match milestones to the published work, attach the corresponding media and reading links, and distinguish outstanding visitor, site quality and AI review checks from released features. |
+
 ## Maintenance (2026-12-07) · Mesh Avatar media sources
 
 | ID | Status | Task | Acceptance criteria |

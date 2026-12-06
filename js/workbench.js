@@ -4,7 +4,7 @@ const stateLabels = {
 };
 const refLabels = {candidate:'후보', documented:'문서 검토', tested:'실험 검증', adopted:'사용 중', rejected:'제외'};
 const localAsset = /^\/assets\/(images|videos)\/[\w/-]+\.(webp|png|jpe?g|svg|mp4|webm)$/;
-const articlePath = /^\/(?:research|workbench|projects|notes|play)\/(?:[a-z0-9-]+\/)*$/;
+const articlePath = /^\/(?:context\/|(?:research|workbench|projects|notes|play)\/(?:[a-z0-9-]+\/)*)$/;
 const isClosed = task => ['complete', 'cancelled'].includes(task.status);
 
 // Dates and work items come from the ledger. Editorial labels are optional.
