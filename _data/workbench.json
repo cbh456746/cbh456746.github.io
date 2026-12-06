@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 46,
+  "revision": 47,
   "updated_on": "2026-12-06",
   "projects": [
     {
@@ -559,7 +559,7 @@
       "title": "History와 Goals로 프로젝트 탐색하기",
       "description": "날짜별 작업과 목표별 과제를 펼치고 공개 자료와 완료 근거를 확인하는 Board로 개편합니다.",
       "role": "builder",
-      "status": "review",
+      "status": "complete",
       "depends_on": [
         "workbench-view"
       ],
@@ -573,12 +573,17 @@
           "summary": "날짜·목표 지도와 기존 공개 기록을 연결했습니다. Board 검사 16개를 통과했고, 독립 DOM 검사에서 다중 펼침, 프로젝트·탭 복귀, 미디어 일시정지, 선택 과제의 인수인계와 배율을 확인했습니다. 공개 배포 검증을 기다립니다.",
           "ref": "scripts/test-workbench-map.mjs",
           "checked_on": "2026-12-06"
+        },
+        {
+          "summary": "독립 DOM 검수에서 여러 가지와 미디어의 상태 보존 및 과제별 인수인계를 확인했습니다. Pages 빌드·배포와 공개 Board·Home·사용법·작업 JSON·미디어 및 연구 링크 12개를 배포 원본 685c60b와 대조했습니다.",
+          "ref": "https://github.com/cbh456746/cbh456746.github.io/actions/runs/47651488620",
+          "checked_on": "2026-12-06"
         }
       ],
       "attempts": 1,
       "owner": "board-builder",
       "lease_until": null,
-      "reviewed_by": null,
+      "reviewed_by": "board-release-review",
       "blocked_reason": null
     }
   ],
@@ -1000,6 +1005,14 @@
       "task_id": "board-history-goals",
       "kind": "submit",
       "summary": "날짜·목표 지도와 기존 공개 기록을 연결했습니다. Board 검사 16개를 통과했고, 독립 DOM 검사에서 다중 펼침, 프로젝트·탭 복귀, 미디어 일시정지, 선택 과제의 인수인계와 배율을 확인했습니다. 공개 배포 검증을 기다립니다."
+    },
+    {
+      "id": "a4a08fee-921d-4750-aa4a-33c911fedaaa",
+      "on": "2026-12-06",
+      "project_id": "blog-evolution",
+      "task_id": "board-history-goals",
+      "kind": "accept",
+      "summary": "독립 DOM 검수에서 여러 가지와 미디어의 상태 보존 및 과제별 인수인계를 확인했습니다. Pages 빌드·배포와 공개 Board·Home·사용법·작업 JSON·미디어 및 연구 링크 12개를 배포 원본 685c60b와 대조했습니다."
     }
   ]
 }
