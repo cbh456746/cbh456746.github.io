@@ -39,6 +39,39 @@
 .wb-zoom button:hover:not(:disabled), .wb-views button:hover { color: var(--wb-forest); }
 #wb-project-summary h2 { margin: 1.3rem 0 .35rem; font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
 #wb-project-summary p { margin: .35rem 0; max-width: 74ch; color: var(--muted); }
+.wb-overview {
+  padding: clamp(.9rem, 2.2vw, 1.6rem);
+  margin-block: .7rem; background: var(--wb-tint); border-radius: .65rem;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.wb-overview--history {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(12rem, 2fr);
+  align-items: center; gap: clamp(.8rem, 3vw, 2.5rem);
+}
+#wb-project-summary .wb-overview-lead {
+  max-width: 42ch; margin: 0; color: var(--ink); font-size: clamp(1.05rem, 1.75vw, 1.45rem); line-height: 1.5;
+}
+#wb-project-summary .wb-overview-detail { margin: .65rem 0 0; max-width: 36ch; font-size: .95rem; line-height: 1.6; }
+.wb-comparison { margin: 0; }
+.wb-comparison a { display: block; width: fit-content; margin-inline: auto; cursor: zoom-in; }
+.wb-comparison img { display: block; max-width: 100%; width: auto; height: auto; max-height: 15rem; border-radius: .3rem; }
+.wb-comparison figcaption { margin-top: .35rem; color: var(--muted); text-align: center; font-size: .8rem; line-height: 1.5; }
+#wb-project-summary .wb-overview--goals .wb-overview-lead { max-width: none; }
+.wb-test-sequence {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+  list-style: none; position: relative; isolation: isolate; padding: 0; margin: 1rem 0 0; counter-reset: step;
+}
+.wb-test-sequence li { counter-increment: step; position: relative; }
+.wb-test-sequence li::before {
+  content: counter(step, decimal-leading-zero); display: block; width: fit-content; padding-right: .5rem;
+  background: var(--wb-tint); color: var(--wb-forest); font: 650 .78rem/1.25 system-ui, sans-serif;
+}
+.wb-test-sequence li:not(:last-child)::after {
+  content: ""; position: absolute; z-index: -1; inset: .48rem -1rem auto 0; border-top: 1px solid var(--wb-wire);
+}
+.wb-test-sequence strong, .wb-test-sequence span { display: block; }
+.wb-test-sequence strong { margin-block: .3rem .2rem; color: var(--ink); }
+.wb-test-sequence span { font-size: .91rem; line-height: 1.5; color: var(--muted); }
 #wb-message { margin: .35rem 0 .8rem; font-size: .84rem; color: var(--muted); }
 #wb-message:empty { display: none; }
 #wb-viewport { overflow: auto; max-width: 100%; border-block: 1px solid var(--line); }
@@ -94,6 +127,9 @@
 .wb-leaf p, .wb-detail p { margin: .35rem 0; }
 .wb-leaf ul, .wb-detail ul { padding-inline-start: 1.15rem; margin: .3rem 0 .7rem; }
 .wb-leaf li, .wb-detail li { margin-block: .2rem; }
+.wb-leaf .wb-finding { margin: 0 0 .4rem; color: var(--ink); font-size: 1.04rem; line-height: 1.5; word-break: keep-all; }
+.wb-detail details { margin: .65rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.wb-detail summary { padding: .65rem 0; color: var(--wb-forest); font-weight: 650; cursor: pointer; }
 .wb-action {
   display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin: .25rem .25rem 0 0; padding: .35rem .65rem;
   border: 1px solid var(--line); border-radius: .4rem; color: var(--ink); background: var(--surface); font: inherit; font-size: .85rem; cursor: pointer;
@@ -140,6 +176,20 @@
   .wb-views { gap: .6rem; }
   .wb-toolbar { gap: .2rem; }
   .wb-tools { gap: .15rem 1rem; }
+}
+@media (max-width: 620px) {
+  .wb-overview--history { grid-template-columns: 1fr; }
+  .wb-comparison img { max-height: 12rem; }
+  .wb-test-sequence { grid-template-columns: 1fr; gap: .75rem; }
+  .wb-test-sequence li { padding-inline-start: 2rem; }
+  .wb-test-sequence li::before { position: absolute; inset: .15rem auto auto 0; padding: 0 0 .25rem; }
+  .wb-test-sequence li:not(:last-child)::after { inset: .15rem auto -.9rem .5rem; border-top: 0; border-inline-start: 1px solid var(--wb-wire); }
+  .wb-test-sequence strong { margin-top: 0; }
+}
+@media (max-width: 470px) {
+  .wb-comparison { display: grid; grid-template-columns: 60% minmax(0, 1fr); gap: .65rem; align-items: center; }
+  .wb-comparison a { margin-inline: 0; }
+  .wb-comparison figcaption { margin: 0; text-align: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wb-node::after { transition: none; }

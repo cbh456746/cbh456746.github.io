@@ -14,6 +14,16 @@ test('editorial histories and goals point to their own public project, date, ass
     assert.ok(project && map.root.trim(),id);
     const dates = new Set(historyDays(state.events,id).map(d => d.date));
     const members = new Set(), media = new Set(project.media?.map(m => m.id));
+    if (map.overview) {
+      const {history,goals} = map.overview;
+      assert.ok(history.lead.trim() && history.detail.trim() && history.caption.trim());
+      assert.ok(project.media?.some(m => m.id === history.media && m.kind === 'image' && fs.existsSync(path.join(ROOT,m.src))));
+      assert.ok(goals.lead.trim() && goals.steps.length >= 2);
+      for (const step of goals.steps) assert.ok(step.title.trim() && step.text.trim());
+      for (const [task,prompt] of Object.entries(goals.focus ?? {})) {
+        assert.ok(state.tasks.some(t => t.id === task && t.project_id === id) && prompt.trim(),task);
+      }
+    }
     for (const group of map.groups) {
       assert.ok(group.title.trim() && group.tasks.length);
       for (const task of group.tasks) {
@@ -25,6 +35,7 @@ test('editorial histories and goals point to their own public project, date, ass
       assert.ok(dates.has(date) && day.title.trim() && day.entries.length,date);
       for (const entry of day.entries) {
         assert.ok(entry.title.trim() && entry.text.trim());
+        if (entry.takeaway !== undefined) assert.ok(entry.takeaway.trim());
         for (const medium of entry.media ?? []) assert.ok(media.has(medium),medium);
         if (entry.figure) {
           assert.match(entry.figure.src,/^\/assets\/images\/[\w/-]+\.(webp|png|jpe?g|svg)$/);
