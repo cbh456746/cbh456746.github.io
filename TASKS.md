@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-06) · Kaling motion research
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-39 | complete | Publish a short, illustrated account of the Kaling motion experiments in Research. | Use original explanatory figures, include the offline verification limits, and link the article from Home. |
+
 ## Maintenance (2026-11-30) · Modern algebra note
 
 | ID | Status | Task | Acceptance criteria |

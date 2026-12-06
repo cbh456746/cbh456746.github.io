@@ -4,9 +4,9 @@ title: Home
 description: BH CHOI의 프로젝트, 탐구, 학습과 취향을 담는 개인 기록 공간.
 home_design: garden
 home_current:
-  task_id: M-38
-  updated_on: '2026-11-30'
-  summary: '동치관계에서 군의 분류까지 이어지는 대수학 입문 글을 Notes에 정리했습니다.'
+  task_id: M-39
+  updated_on: '2026-12-06'
+  summary: '카링의 어깨와 머리카락을 고치고 같은 움직임으로 비교한 과정을 Research에 정리했습니다.'
 ---
 
 <section class="home-hero" aria-labelledby="home-title">
@@ -30,7 +30,7 @@ home_current:
   <div class="home-current__list">
     <a class="home-project" href="{{ '/stock/' | relative_url }}"><span class="home-project__tag">Stock · Stars</span><h3>관심 종목과 분석을 한 화면에 <span aria-hidden="true">↗</span></h3><p>미국 상장 관심 종목의 USD 시세와 차트를 살펴보고, 종목별 분석 기록을 이어갑니다.</p><span class="home-project__status">검색·맨 아래 이동을 포함한 개인 순서 편집 공개 · 분석 글은 준비 중</span></a>
     <a class="home-project" href="{{ '/workbench/' | relative_url }}"><span class="home-project__tag">Operations · Board</span><h3>목표와 기록을 다음 작업으로 <span aria-hidden="true">↗</span></h3><p>목표·작업·근거와 공개 미디어를 블록으로 살펴봅니다. 사용법과 별도 개인 대화 파일 도구도 이용할 수 있습니다.</p><span class="home-project__status">사용성 개편 공개 · 자율 실행은 단계별 검증</span></a>
-    <a class="home-project" href="{{ '/research/avatar-head-targets-and-visual-editing/' | relative_url }}"><span class="home-project__tag">Projects · Mesh Avatar Studio</span><h3>한 장의 그림을 움직이는 아바타로 <span aria-hidden="true">↗</span></h3><p>원화를 지키는 방향별 목표 얼굴과 사람의 시각 편집·재생 검수로 다음 머리 시제품을 준비합니다.</p><span class="home-project__status">좌표 연구 정리 · 편집 도구 설계 단계 · 저장소 비공개</span></a>
+    <a class="home-project" href="{{ '/research/kaling-hair-motion/' | relative_url }}"><span class="home-project__tag">Research · 2D 아바타</span><h3>한 장의 그림을 움직이는 아바타로 <span aria-hidden="true">↗</span></h3><p>같은 입력을 넣어 어깨 움직임과 옆머리의 가림·전환이 어떻게 달라졌는지 비교합니다.</p><span class="home-project__status">모의 재생 검수 · 연구 기록 공개</span></a>
     <a class="home-project" href="{{ '/projects/mopago/' | relative_url }}"><span class="home-project__tag">Projects · Mopago</span><h3>한글 모아모아의 다음 수 찾기 <span aria-hidden="true">↗</span></h3><p>게임판과 보유 조각을 입력하면 다음 배치를 추천하는 독립 웹 도구.</p></a>
     <a class="home-project" href="{{ '/projects/repo-style-pngtuber/' | relative_url }}"><span class="home-project__tag">Projects · PNGTuber</span><h3>목소리에 반응하는 작은 캐릭터 <span aria-hidden="true">↗</span></h3><p>두 캐릭터의 뚜껑 개폐·눈 깜빡임 에셋과 마이크 반응형 OBS 오버레이.</p></a>
   </div>
