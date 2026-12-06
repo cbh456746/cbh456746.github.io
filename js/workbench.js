@@ -128,6 +128,10 @@ export function mountBoard(root, data, editorial) {
       const figure = mediaFigure(entry.figure,entry.figure.caption,Boolean(entry.figure.caption));
       if (figure) visuals.append(figure);
     }
+    if (visuals.childElementCount && entry.source && articlePath.test(entry.source)) {
+      const link = element('a','',entry.link?.url === entry.source ? entry.link.label : '자료가 실린 원문');
+      link.href = entry.source; visuals.append(link);
+    }
     return visuals;
   }
   function buildHistory(tree,p,map) {
@@ -142,7 +146,7 @@ export function mountBoard(root, data, editorial) {
             const copy = element('p','',entry.text), visuals = leafMedia(p,entry);
             if (entry.caption || entry.figure?.caption) body.append(visuals,copy);
             else body.append(copy,visuals);
-            if (entry.link && articlePath.test(entry.link.url)) {
+            if (entry.link && entry.link.url !== entry.source && articlePath.test(entry.link.url)) {
               const link = element('a','',entry.link.label);
               link.href = entry.link.url; body.append(link);
             }

@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-07) · Mesh Avatar media sources
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-46 | complete | Correct Board media attributed to unrelated avatar experiments. | Match visuals to the documented work. Publish the three approved December comparison images with their respective experiments, link earlier studies to their sources, and remove unrelated footage from history and future tests. |
+
 ## Maintenance (2026-12-06) · Mesh Avatar progress
 
 | ID | Status | Task | Acceptance criteria |

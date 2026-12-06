@@ -11,6 +11,19 @@ const maps = load(path.join(ROOT,'_data/board_map.json'));
 function checkVisual(visual,media) {
   for (const id of visual.media ?? []) assert.ok(media.has(id),id);
   if (visual.caption !== undefined) assert.ok(visual.caption.trim());
+  if (visual.source) {
+    const route = visual.source.match(/^\/(projects|research|notes|play|workbench)\/([a-z0-9-]+)\/$/);
+    assert.ok(route,visual.source);
+    const collection = ['play','workbench'].includes(route[1]) ? route[1] : '_'+route[1];
+    const directory = path.join(ROOT,collection);
+    const page = [path.join(directory,route[2]+'.md'),path.join(directory,route[2],'index.html')].find(file => fs.existsSync(file));
+    assert.ok(page,visual.source);
+    const source = fs.readFileSync(page,'utf8');
+    const files = (visual.media ?? []).map(id => media.get(id).src);
+    if (visual.figure) files.push(visual.figure.src);
+    assert.ok(files.length,'An article citation needs an attached visual');
+    for (const file of files) assert.ok(source.includes(file),file+' missing from '+visual.source);
+  }
   const figure = visual.figure;
   if (!figure) return;
   assert.match(figure.src,/^\/assets\/images\/[\w/-]+\.(webp|png|jpe?g|svg)$/);
@@ -23,7 +36,7 @@ test('editorial histories and goals point to their own public project, date, ass
     const project = state.projects.find(p => p.id === id);
     assert.ok(project && map.root.trim(),id);
     const dates = new Set(historyDays(state.events,id).map(d => d.date));
-    const members = new Set(), media = new Set(project.media?.map(m => m.id));
+    const members = new Set(), media = new Map(project.media?.map(m => [m.id,m]));
     for (const group of map.groups) {
       assert.ok(group.title.trim() && group.tasks.length);
       for (const task of group.tasks) {
@@ -55,6 +68,20 @@ test('editorial histories and goals point to their own public project, date, ass
       assert.ok(visual.figure || visual.media?.length,task);
       checkVisual(visual,media);
     }
+  }
+});
+
+test('December rig corrections open the approved comparison for that experiment', () => {
+  const dates = maps['mesh-avatar'].days;
+  const comparisons = {
+    '2026-12-01':'20261201-part-boundaries.jpg',
+    '2026-12-03':'20261203-eye-attachment.jpg',
+    '2026-12-06':'20261206-hair-neck-poses.jpg',
+  };
+  for (const [date,name] of Object.entries(comparisons)) {
+    const entry = dates[date].entries.find(e => e.figure?.src === '/assets/images/mesh-avatar-review/'+name);
+    assert.ok(entry,date);
+    assert.equal(entry.media?.length ?? 0,0,date);
   }
 });
 

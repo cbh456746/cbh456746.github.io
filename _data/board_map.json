@@ -111,14 +111,9 @@
         "entries": [
           {
             "title": "iPhone으로 브라우저 아바타 움직이기",
-            "text": "iPhone의 얼굴 추적값을 VTube Studio를 거쳐 브라우저 아바타로 보냈습니다. 당시 시연에서는 머리카락을 움직이면 옷도 함께 끌려가, 움직일 부위와 뒤에 남아야 할 그림을 따로 분리하는 일이 다음 과제가 됐습니다.",
-            "media": [
-              "mesh-initial-demo"
-            ],
-            "caption": "고개가 기울 때 머리카락과 어깨를 함께 보세요. 초기 앱의 무음 영상으로, iPhone 연결은 별도 실기 시험에서 확인했습니다."
+            "text": "iPhone의 얼굴 추적값을 VTube Studio를 거쳐 브라우저 아바타로 보냈습니다. 당시 시연에서는 머리카락을 움직이면 옷도 함께 끌려가, 움직일 부위와 뒤에 남아야 할 그림을 따로 분리하는 일이 다음 과제가 됐습니다."
           }
-        ],
-        "recordVisual": 0
+        ]
       },
       "2026-10-26": {
         "title": "회전할 때 찌그러지는 부위 찾기",
@@ -128,8 +123,13 @@
             "text": "Silver Braid의 여러 버전을 같은 구도로 놓고, 몸통 길이가 변하는 문제와 얼굴 일부가 눌리는 문제를 따로 살폈습니다. 변형을 줄인 후보에서도 멈춘 사선 자세는 여전히 납작해 보였습니다.",
             "figure": {
               "src": "/assets/images/hiyori-head-motion-study/lab03-head-turn.webp",
-              "alt": "Silver Braid 실험 모델의 좌회전·정면·우회전 세 장면",
-              "caption": "가운데 정면과 양옆을 번갈아 보세요. 10월 실험 모델에서는 회전 방향에 따라 한쪽 볼과 눈 주변이 눌렸습니다."
+              "alt": "Silver Braid lab-03의 좌회전·중립·우회전 렌더",
+              "caption": "10월 26일 연구에서 비교한 lab-03입니다. 가운데 중립 자세와 양옆의 볼 너비, 눈 주변이 눌리는 정도를 비교해 보세요."
+            },
+            "source": "/research/hiyori-silver-braid-head-motion-study/",
+            "link": {
+              "label": "Silver Braid 후보별 실험 결과",
+              "url": "/research/hiyori-silver-braid-head-motion-study/"
             }
           }
         ],
@@ -144,19 +144,25 @@
             "media": [
               "mesh-initial-demo"
             ],
-            "caption": "14.9초 초기 시연입니다. 좌우 눈이 감기는 순간과 입을 움직일 때 머리끝의 반응을 볼 수 있습니다."
+            "caption": "11월 5일 Board에 등록한 초기 시제품 영상입니다. 10월 6일 공개한 14.9초 시연에서 머리 기울임과 눈·입 움직임을 볼 수 있습니다.",
+            "source": "/projects/mesh-avatar-studio/",
+            "link": {
+              "label": "초기 시제품 영상과 실기 시험 기록",
+              "url": "/projects/mesh-avatar-studio/"
+            }
           },
           {
             "title": "고개·목·시선 비교",
             "text": "움직임 비교의 출발점으로 기존 자세 연구를 연결했습니다.",
-            "media": [
-              "mesh-hiyori-yaw-study"
-            ],
             "link": {
               "label": "고개 움직임 비교 연구",
               "url": "/research/hiyori-silver-braid-head-motion-study/"
             },
-            "caption": "10월에 공개한 비교 그림입니다. 위쪽 Hiyori와 아래쪽 Silver Braid에서 볼·눈·옆머리가 어떤 모양으로 겹치는지 살펴보세요. 두 모델의 회전각은 서로 다를 수 있습니다."
+            "media": [
+              "mesh-hiyori-yaw-study"
+            ],
+            "caption": "11월 5일 Board의 비교 자료로 등록한 10월 26일 연구 그림입니다. 위는 Hiyori의 선택 자세, 아래는 Silver Braid의 회전 렌더입니다.",
+            "source": "/research/hiyori-silver-braid-head-motion-study/"
           }
         ],
         "recordVisual": 0
@@ -167,27 +173,27 @@
           {
             "title": "정면과 회전을 따로 보기",
             "text": "정면에서 원화의 인상을 살리는 성과와 회전·허리·머리카락 움직임에서 남은 문제를 구분했습니다.",
-            "figure": {
-              "src": "/assets/images/hiyori-head-motion-study/coherence-head-turn.webp",
-              "alt": "같은 Silver Braid 후보를 왼쪽, 정면, 오른쪽으로 렌더링한 화면",
-              "caption": "10월 Silver Braid의 세 자세입니다. 가운데 얼굴의 인상이 양옆에도 남아 있지만, 볼과 턱선만 보면 고개가 돌아간 방향을 읽기 어렵습니다."
+            "link": {
+              "label": "11월 6일 연구 결과와 진단 조건",
+              "url": "/research/avatar-workflow-art-and-motion-review/"
             }
           },
           {
             "title": "제작 흐름 그림",
             "text": "기준 원화 확정부터 정면 검수와 움직임 검수까지의 과정을 정리했습니다.",
-            "figure": {
-              "src": "/assets/images/avatar-workflow-review/workflow.svg",
-              "alt": "기준 원화와 소재에서 정면과 동작 검수로 이어지는 제작 순서",
-              "caption": "위에서 아래로 따라가면 정면에서 원화를 대조하는 단계와, 고개를 돌려 움직임을 검사하는 단계가 나옵니다."
-            },
             "link": {
               "label": "원화 보존과 움직임 연구",
               "url": "/research/avatar-workflow-art-and-motion-review/"
-            }
+            },
+            "figure": {
+              "src": "/assets/images/avatar-workflow-review/workflow.svg",
+              "alt": "기준 원화 확정부터 정면·동작·방송 검수로 이어지는 여섯 단계",
+              "caption": "11월 6일 연구에서 정리한 제작 순서도입니다. 정면이 원화와 일치하는지 확인한 뒤, 고개와 머리카락의 움직임을 별도로 점검합니다."
+            },
+            "source": "/research/avatar-workflow-art-and-motion-review/"
           }
         ],
-        "recordVisual": 0
+        "recordVisual": 1
       },
       "2026-11-09": {
         "title": "고개 자세 편집 절차 설계",
@@ -195,57 +201,45 @@
           {
             "title": "자세별 편집과 재생 검수",
             "text": "기준 자세를 고정하고 부분을 수정한 뒤 같은 입력을 다시 재생하는 절차를 제안했습니다. 당시 편집기는 설계 단계였습니다.",
-            "figure": {
-              "src": "/assets/images/hiyori-head-motion-study/limited-range-preview.webp",
-              "alt": "왼쪽 회전 입력을 크게 또는 작게 준 자세와 원래 정면을 나란히 놓은 그림",
-              "caption": "자세를 멈춰 비교하는 예로 10월 렌더를 가져왔습니다. 오른쪽 정면을 기준으로 가운데와 왼쪽의 볼 폭을 비교해 보세요."
+            "link": {
+              "label": "11월 9일 편집 절차 설계와 실험 기록",
+              "url": "/research/avatar-head-targets-and-visual-editing/"
             }
           },
           {
             "title": "편집 흐름 그림",
             "text": "어느 단계에서 사람이 형태를 수정하고 결과를 다시 비교하는지 살펴볼 수 있습니다.",
-            "figure": {
-              "src": "/assets/images/avatar-head-targets/editor-workflow.svg",
-              "alt": "자세 고정, 국소 편집, 같은 입력 재생과 후보 반영을 연결한 흐름도",
-              "caption": "편집기 설계도입니다. 고치려는 자세를 멈추고 한 부위를 수정한 뒤 같은 동작을 재생하는 순서를 보여줍니다."
-            },
             "link": {
               "label": "목표 얼굴과 시각 편집 연구",
               "url": "/research/avatar-head-targets-and-visual-editing/"
-            }
+            },
+            "figure": {
+              "src": "/assets/images/avatar-head-targets/editor-workflow.svg",
+              "alt": "기준 자세를 고정하고 부분 수정과 재생을 반복하는 편집 절차 설계도",
+              "caption": "11월 9일 연구에서 제안한 편집 절차입니다. 기준 자세에서 한 부위를 고친 뒤 같은 입력을 재생하는 과정을 그렸습니다. 당시 편집기는 설계 단계였습니다."
+            },
+            "source": "/research/avatar-head-targets-and-visual-editing/"
           }
         ],
-        "recordVisual": 0
+        "recordVisual": 1
       },
       "2026-11-11": {
         "title": "사선 원화를 준비했지만 출력에는 정면이 남다",
         "entries": [
           {
             "title": "기준점만 옮겼을 때의 한계",
-            "text": "여러 방향의 그림에서 눈과 턱의 기준점을 잡아 그 사이를 보간했습니다. 실제 출력에서는 정면 그림이 늘어나면서 옆얼굴의 선과 앞머리에 가려지는 부분이 살아나지 않았습니다. 이 후보의 회전 범위를 넓히는 작업은 보류했습니다.",
-            "figure": {
-              "src": "/assets/images/hiyori-head-motion-study/lab03-head-turn.webp",
-              "alt": "좌우 회전에서 눈과 턱의 간격이 달라진 10월 Silver Braid 실험 모델",
-              "caption": "참고용 10월 모델입니다. 정면 그림을 늘릴 때 어떤 일이 생기는지 보려면, 세 장면에서 한쪽 볼의 폭과 앞머리 끝의 위치를 비교해 보세요."
-            }
+            "text": "여러 방향의 그림에서 눈과 턱의 기준점을 잡아 그 사이를 보간했습니다. 실제 출력에서는 정면 그림이 늘어나면서 옆얼굴의 선과 앞머리에 가려지는 부분이 살아나지 않았습니다. 이 후보의 회전 범위를 넓히는 작업은 보류했습니다."
           }
-        ],
-        "recordVisual": 0
+        ]
       },
       "2026-11-16": {
         "title": "정면 제작 후보 선정",
         "entries": [
           {
             "title": "그림을 고르는 일과 움직임을 만드는 일",
-            "text": "전달받은 캐릭터 그림에서 정면 제작 후보를 골랐습니다. 이 후보에는 아직 움직일 부위별 그림과 방향별 기준 자세가 없었고, 동작 검증도 진행하지 않았습니다.",
-            "figure": {
-              "src": "/assets/images/hiyori-head-motion-study/v4-head-turn.webp",
-              "alt": "Silver Braid의 가운데 정면과 좌우에 놓인 두 회전 자세",
-              "caption": "기준 자세를 고르는 예로 10월 Silver Braid를 실었습니다. 가운데 정면에서 눈과 입의 위치를 먼저 보고 양옆의 자세와 비교해 보세요."
-            }
+            "text": "전달받은 캐릭터 그림에서 정면 제작 후보를 골랐습니다. 이 후보에는 아직 움직일 부위별 그림과 방향별 기준 자세가 없었고, 동작 검증도 진행하지 않았습니다."
           }
-        ],
-        "recordVisual": 0
+        ]
       },
       "2026-12-01": {
         "title": "카링 원화로 독립 시제품 제작",
@@ -253,13 +247,13 @@
           {
             "title": "움직일 때 벌어지는 경계 다시 그리기",
             "text": "승인 원화를 부위별로 나눠 움직여 보니 입선이 두 겹으로 보이고 머리카락이 끊겼습니다. 목과 손목에는 틈이 드러났습니다. 다음 후보에서는 부위의 경계와 평소 가려져 있던 그림을 다시 그렸습니다.",
-            "media": [
-              "mesh-initial-demo"
-            ],
-            "caption": "부위의 경계를 관찰하기 위한 초기 앱 영상입니다. 턱 아래에서 옷깃으로 이어지는 목선, 어깨 위로 겹치는 머리카락을 따라가 보세요."
+            "figure": {
+              "src": "/assets/images/mesh-avatar-review/20261201-part-boundaries.jpg",
+              "alt": "카링 시제품의 윗머리, 양쪽 손목, 턱과 옷깃을 좌우 두 열로 비교한 작업 캡처",
+              "caption": "12월 1일 경계 수정 전후입니다. 왼쪽이 기존, 오른쪽이 수정본입니다. 가운데 두 줄에서는 손목과 겹치는 머리끝을, 맨 아래에서는 턱에서 옷깃으로 이어지는 목선을 비교할 수 있습니다."
+            }
           }
-        ],
-        "recordVisual": 0
+        ]
       },
       "2026-12-03": {
         "title": "시선 이동과 눈 전체의 밀림 구분",
@@ -268,28 +262,21 @@
             "title": "얼굴을 돌려도 눈꼬리가 붙어 있도록",
             "text": "한 자동 생성 후보는 눈을 감으면 눈꺼풀 선이 사라지고 복합 자세에서 부위 사이가 벌어져 반려했습니다. 별도 카링 후보에서는 눈과 얼굴이 서로 다른 방식으로 회전하며 눈 전체가 밀리는 원인을 찾아 두 부위가 같은 얼굴 표면을 따라가게 수정했습니다.",
             "figure": {
-              "src": "/assets/images/hiyori-head-motion-study/lab03-head-turn.webp",
-              "alt": "10월 Silver Braid의 좌우 회전과 정면에서 눈동자, 눈꼬리, 볼을 함께 보여주는 렌더",
-              "caption": "눈동자와 눈꼬리를 따로 보는 연습용으로 10월 모델을 실었습니다. 양옆 장면에서 눈꼬리와 볼 윤곽 사이의 간격을 비교해 보세요."
+              "src": "/assets/images/mesh-avatar-review/20261203-eye-attachment.jpg",
+              "alt": "카링의 정면과 네 가지 고개 자세에서 눈 부착 수정 전과 후를 위아래로 짝지은 비교 화면",
+              "caption": "12월 3일 눈 위치를 고친 카링 후보입니다. 같은 열의 위가 수정 전, 아래가 수정 후입니다. 오른쪽과 왼쪽을 보는 두 열에서 눈꼬리와 볼 윤곽 사이의 간격을 비교해 보세요."
             }
           }
-        ],
-        "recordVisual": 0
+        ]
       },
       "2026-12-05": {
         "title": "정지 자료에서 자세별 가림 비교",
         "entries": [
           {
             "title": "머리 전체의 이동과 가닥의 위치 구분",
-            "text": "머리 전체가 화면에서 이동한 양을 분리한 뒤, 좌우 사선과 숙인 자세에서 머리카락이 볼·목·어깨의 어느 부분을 가리는지 비교했습니다. 촬영 간격이 긴 정지 자료로는 가닥이 따라오는 속도까지 판단하기 어려웠습니다.",
-            "figure": {
-              "src": "/assets/images/hiyori-head-motion-study/pitch-comparison.webp",
-              "alt": "위쪽 Hiyori의 올려다보기·거의 정면·내려다보기와 아래쪽 Silver Braid의 상하 회전 비교",
-              "caption": "10월 공개 비교 사진입니다. 위쪽 Hiyori의 세 자세에서 앞머리 아래로 보이는 눈의 면적을 살펴보세요. 사진은 자세별 겹침을 보여줍니다."
-            }
+            "text": "머리 전체가 화면에서 이동한 양을 분리한 뒤, 좌우 사선과 숙인 자세에서 머리카락이 볼·목·어깨의 어느 부분을 가리는지 비교했습니다. 촬영 간격이 긴 정지 자료로는 가닥이 따라오는 속도까지 판단하기 어려웠습니다."
           }
-        ],
-        "recordVisual": 0
+        ]
       },
       "2026-12-06": {
         "title": "같은 입력으로 시선·상체·모발의 반응 점검",
@@ -297,80 +284,31 @@
           {
             "title": "모의 재생에서 확인한 범위",
             "text": "고정된 입력을 반복해 허리 기준점이 유지되는지, 고개가 돌아올 때 양쪽 머리끝이 어떻게 따라오는지 확인했습니다. 한쪽 옆머리가 특정 사선에서 목 가장자리를 조금 가리는 후보도 확인했습니다. 양쪽 회전의 완성도와 최신 후보의 실제 방송 연결은 후속 검증으로 남았습니다.",
-            "media": [
-              "mesh-initial-demo"
-            ],
-            "caption": "초기 앱 시연의 4~6초를 보세요. 한쪽 머리끝에 시선을 두면 고개가 기울 때 가닥의 위치가 어떻게 바뀌는지 볼 수 있습니다."
+            "figure": {
+              "src": "/assets/images/mesh-avatar-review/20261206-hair-neck-poses.jpg",
+              "alt": "네 가지 정지 자세에서 카링의 턱 아래와 목을 확대한 화면. 윗줄은 기존 옆머리, 아랫줄은 수정한 옆머리",
+              "caption": "12월 6일 시험 중 네 자세를 멈춰 비교했습니다. 윗줄과 아랫줄의 같은 칸을 보면 옆머리 끝이 목 가장자리를 어디까지 덮는지 보입니다. 이 사진으로 확인할 수 있는 범위는 정지 자세의 가림입니다."
+            }
           }
-        ],
-        "recordVisual": 0
+        ]
       }
     },
     "taskVisuals": {
-      "mesh-public-record": {
-        "media": [
-          "mesh-initial-demo"
-        ],
-        "caption": "초기 시제품에서 구현한 모습을 확인하는 영상입니다. 이후 후보의 회전 품질과 방송 연결은 각 후보의 검증 기록에서 확인합니다."
-      },
-      "mesh-head-benchmark": {
-        "figure": {
-          "src": "/assets/images/hiyori-head-motion-study/limited-range-preview.webp",
-          "alt": "같은 모델의 정면, 작은 회전 입력, 큰 회전 입력 비교",
-          "caption": "10월 실험처럼 기준 구도를 고정하면 볼의 폭과 턱선 변화를 같은 자리에서 비교할 수 있습니다. 오른쪽이 정면입니다."
-        }
-      },
-      "mesh-material-integrity": {
-        "figure": {
-          "src": "/assets/images/hiyori-head-motion-study/lab03-head-turn.webp",
-          "alt": "정면과 좌우 자세에서 옆머리 사이로 귀와 볼이 드러나는 Silver Braid의 모습",
-          "caption": "10월 Silver Braid의 귀와 볼을 비교해 보세요. 옆머리가 비켜나 새로 보이는 부분이 사선용 그림을 준비할 자리입니다."
-        }
-      },
-      "mesh-head-neck-rig": {
-        "media": [
-          "mesh-hiyori-yaw-study"
-        ],
-        "caption": "10월 연구 자료입니다. 위쪽 Hiyori의 가운데는 정면에 가까운 자세이고, 아래쪽 Silver Braid의 가운데는 기준 정면입니다. 좌우에서 먼 쪽 눈의 폭과 볼에서 턱으로 이어지는 선을 보세요."
-      },
-      "mesh-expression-body-motion": {
-        "media": [
-          "mesh-initial-demo"
-        ],
-        "caption": "초기 모델의 9~11초에서 눈이 감겼다 뜨는 모습을 보세요. 같은 구간에서 눈꺼풀과 입을 번갈아 보면 두 표정의 움직임을 따로 살필 수 있습니다."
-      },
-      "mesh-tracking-output": {
-        "media": [
-          "mesh-initial-demo"
-        ],
-        "caption": "초기 앱에서 얻은 무음 출력 예시입니다. 최신 후보는 같은 세션에서 실제 얼굴과 목소리가 OBS에 함께 들어오는지 확인해야 합니다."
-      },
-      "mesh-release-workflow": {
-        "media": [
-          "mesh-initial-demo"
-        ],
-        "caption": "초기 앱의 출력 예입니다. 새 환경에서 실행한 뒤에도 캐릭터의 머리끝과 상체가 의도한 구도로 보이는지 확인합니다."
-      },
       "mesh-workflow-review-20261106": {
         "figure": {
-          "src": "/assets/images/hiyori-head-motion-study/coherence-head-turn.webp",
-          "alt": "10월 Silver Braid의 정면 인상과 좌우 회전 뒤의 얼굴을 나란히 놓은 세 장면",
-          "caption": "10월 모델에서 가운데 얼굴의 인상을 먼저 보고, 양옆으로 돌렸을 때 볼과 턱선이 어떻게 달라지는지 비교할 수 있습니다."
-        }
+          "src": "/assets/images/avatar-workflow-review/workflow.svg",
+          "alt": "기준 원화 확정부터 정면·동작·방송 검수로 이어지는 여섯 단계",
+          "caption": "11월 6일 연구에서 정리한 제작 순서도입니다. 정면이 원화와 일치하는지 확인한 뒤, 고개와 머리카락의 움직임을 별도로 점검합니다."
+        },
+        "source": "/research/avatar-workflow-art-and-motion-review/"
       },
       "mesh-head-target-editor-study-20261109": {
         "figure": {
-          "src": "/assets/images/hiyori-head-motion-study/limited-range-preview.webp",
-          "alt": "같은 Silver Braid 모델을 큰 회전과 작은 회전, 정면으로 멈춘 비교 화면",
-          "caption": "편집 전후를 견줄 때처럼 한 자세에서 멈춰 보는 예입니다. 10월 모델의 왼쪽 두 장면에서 볼과 귀의 간격을 비교해 보세요."
-        }
-      },
-      "mesh-progress-summary-20261206": {
-        "figure": {
-          "src": "/assets/images/hiyori-head-motion-study/coherence-head-turn.webp",
-          "alt": "세 가지 방향으로 렌더링한 10월 Silver Braid 얼굴과 목",
-          "caption": "여러 시제품 가운데 10월 Silver Braid의 기록입니다. 같은 그림을 좌우로 돌렸을 때의 얼굴과 목 모양을 볼 수 있습니다."
-        }
+          "src": "/assets/images/avatar-head-targets/editor-workflow.svg",
+          "alt": "기준 자세를 고정하고 부분 수정과 재생을 반복하는 편집 절차 설계도",
+          "caption": "11월 9일 연구에서 제안한 편집 절차입니다. 기준 자세에서 한 부위를 고친 뒤 같은 입력을 재생하는 과정을 그렸습니다. 당시 편집기는 설계 단계였습니다."
+        },
+        "source": "/research/avatar-head-targets-and-visual-editing/"
       }
     }
   }
