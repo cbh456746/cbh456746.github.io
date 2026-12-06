@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-07) · Kaling Goodnotes Board
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-48 | complete | Register Kaling live handwriting narration as a separate Board project. | Add three dated History entries and three Goals, link the project from Home, and distinguish the local Windows trial from the pending iPad and OBS rehearsal. |
+
 ## Maintenance (2026-12-07) · Blog project timeline
 
 | ID | Status | Task | Acceptance criteria |

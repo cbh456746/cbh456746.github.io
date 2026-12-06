@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 57,
+  "revision": 58,
   "updated_on": "2026-12-07",
   "projects": [
     {
@@ -102,6 +102,29 @@
           "caption": "2026-10-26 공개 연구의 선택 자세입니다. 서로 다른 캐릭터·입력이므로 동일 회전각이나 연속 동작 속도를 입증하지 않습니다."
         }
       ]
+    },
+    {
+      "id": "kaling-goodnotes-live",
+      "title": "카링쨩 · 실시간 필기해설",
+      "goal": "사람이 굿노트에 수학 풀이를 쓰면 카링이 화면에서 읽은 근거를 바탕으로, 학습자가 도달한 단계까지 시청자에게 설명합니다. Windows 시제품에서 저장 필기의 판독부터 자막과 입 움직임까지 확인했습니다.",
+      "status": "active",
+      "updated_on": "2026-12-07",
+      "next_step": "실제 iPad의 새 필기와 카링 자막·음성·입 움직임을 같은 OBS 로컬 녹화에서 확인합니다.",
+      "acceptance": [
+        "적힌 식 사이의 생략된 계산을 설명하고, 화면 근거가 부족한 해석은 가능한 경우로 전합니다.",
+        "학습자가 아직 쓰지 않은 다음 풀이와 정답을 먼저 말하지 않습니다.",
+        "실제 녹화와 같은 실행의 기록에서 필기와 카링 출력, 수정 후 이전 해설의 종료를 대조합니다."
+      ],
+      "scope": [
+        "굿노트 화면 공유, 로컬 손글씨 인식과 그림 단서",
+        "자동 해설 자막·음성·입 움직임, OBS 로컬 녹화"
+      ],
+      "policy": {
+        "execution": "proposal_only",
+        "publication": "owner_authorized",
+        "max_attempts": 3
+      },
+      "reference_ids": []
     }
   ],
   "tasks": [
@@ -725,6 +748,66 @@
         "검색용 링크와 외부 서비스 연결을 확인하고 재현 조건과 결과를 남깁니다."
       ],
       "evidence": []
+    },
+    {
+      "id": "kaling-goodnotes-obs-rehearsal",
+      "title": "새 필기와 카링 출력을 한 녹화에서 확인",
+      "status": "ready",
+      "depends_on": [],
+      "description": "실제 iPad의 굿노트 화면을 공유하고, 카링이 새 필기에 반응하는 모습을 OBS로 로컬 녹화합니다.",
+      "acceptance": [
+        "같은 녹화에서 새 필기와 카링 자막·음성·입 움직임이 함께 보이고 들립니다.",
+        "녹화와 앱 기록을 대조해 실제 해설 응답과 첫소리의 시각을 확인합니다.",
+        "필기를 지우거나 문항을 바꾸거나 정지한 뒤 이전 해설이 다시 나오지 않습니다."
+      ],
+      "project_id": "kaling-goodnotes-live",
+      "role": "builder",
+      "attempts": 0,
+      "owner": null,
+      "lease_until": null,
+      "evidence": [],
+      "reviewed_by": null,
+      "blocked_reason": null
+    },
+    {
+      "id": "kaling-goodnotes-explanation-quality",
+      "title": "단편 필기에서 시청자가 들을 만한 해설 만들기",
+      "status": "planned",
+      "depends_on": [],
+      "description": "완성식, 생략된 계산, 스케치, 지움이 섞인 장면에서 화면 단서를 얼마나 유효하게 설명하는지 비교합니다.",
+      "acceptance": [
+        "유효하게 복원한 설명, 설명할 수 있었는데 대기한 경우, 잘못 단정하거나 다음 풀이를 말한 경우를 따로 셉니다.",
+        "그래프와 짧은 메모의 해석은 근거와 불확실성을 함께 설명합니다."
+      ],
+      "project_id": "kaling-goodnotes-live",
+      "role": "builder",
+      "attempts": 0,
+      "owner": null,
+      "lease_until": null,
+      "evidence": [],
+      "reviewed_by": null,
+      "blocked_reason": null
+    },
+    {
+      "id": "kaling-goodnotes-voice-operation",
+      "title": "카링 음성과 방송 길이 검수",
+      "status": "planned",
+      "depends_on": [
+        "kaling-goodnotes-obs-rehearsal"
+      ],
+      "description": "짧은 실기기 연결을 확인한 뒤 카링 전용 음성으로 발음과 음량을 듣고 방송에 가까운 길이로 운용합니다.",
+      "acceptance": [
+        "카링 목소리의 수식 발음·음량을 녹화에서 검수합니다.",
+        "장면 변경·화면 공유 재연결 뒤 추적이 돌아오고, 자막과 입 움직임이 맞으며 카링 소리가 중복 녹음되지 않습니다."
+      ],
+      "project_id": "kaling-goodnotes-live",
+      "role": "builder",
+      "attempts": 0,
+      "owner": null,
+      "lease_until": null,
+      "evidence": [],
+      "reviewed_by": null,
+      "blocked_reason": null
     }
   ],
   "references": [
@@ -1341,6 +1424,27 @@
       "task_id": "blog-history-source-review",
       "kind": "accept",
       "summary": "독립 검수에서 12개 날짜와 16개 활동, 실제 미디어와 원문 링크, 남은 과제 세 건을 대조했습니다. 프로젝트·보기 전환과 다른 프로젝트 기록 보존을 확인했습니다."
+    },
+    {
+      "id": "kaling-goodnotes-live-ocr-20261201",
+      "on": "2026-12-01",
+      "project_id": "kaling-goodnotes-live",
+      "kind": "evidence",
+      "summary": "방송 수식 22줄에서 두 인식 모델의 속도와 완전 일치를 비교하고, 별도 전사 입력으로 해설 범위를 시험했습니다."
+    },
+    {
+      "id": "kaling-goodnotes-live-endurance-20261203",
+      "on": "2026-12-03",
+      "project_id": "kaling-goodnotes-live",
+      "kind": "evidence",
+      "summary": "모의 응답과 로컬 합성을 연결한 20분 시험에서 자동 출력 214건과 중복·이전 출력 및 임시 파일 잔류 0건을 확인했습니다."
+    },
+    {
+      "id": "kaling-goodnotes-live-windows-20261207",
+      "on": "2026-12-07",
+      "project_id": "kaling-goodnotes-live",
+      "kind": "evidence",
+      "summary": "음성 준비 때문에 새 필기에 응답하지 못하던 문제를 수정하고, 저장 필기로 Windows 자막·입 움직임과 재생 종료를 확인했습니다. 실제 OBS는 검증 대기입니다."
     }
   ]
 }
