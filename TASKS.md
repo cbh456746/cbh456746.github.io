@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-06) · Board project maps
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-42 | complete | Implement the History and Goals views for Board. | Compare open dates and media, explore goals and task evidence, preserve branches on return, and keep project selection, references and handoff available. The Board task `board-history-goals` tracks the implementation and publication checks. |
+
 ## Maintenance (2026-12-06) · Research post withdrawal
 
 | ID | Status | Task | Acceptance criteria |

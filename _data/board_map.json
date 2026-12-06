@@ -1,0 +1,170 @@
+{
+  "blog-evolution": {
+    "root": "프로젝트의 목표와 검증 기록을 이어가는 블로그",
+    "groups": [
+      {
+        "title": "Board와 기록 탐색",
+        "tasks": [
+          "board-history-goals",
+          "state-foundation",
+          "workbench-view",
+          "agent-review",
+          "publication-check",
+          "workbench-usability-20261105",
+          "board-name-private-boundary-20261105"
+        ]
+      },
+      {
+        "title": "지속 운영",
+        "tasks": [
+          "continuous-operations"
+        ]
+      }
+    ],
+    "days": {
+      "2026-11-02": {
+        "title": "프로젝트 진행 과정을 Board로 공개",
+        "entries": [
+          {
+            "title": "목표와 작업 연결",
+            "text": "목표·과제·선행 관계를 한 화면에서 살펴보고, 선택한 작업의 인수인계를 내려받을 수 있게 했습니다."
+          },
+          {
+            "title": "첫 배포 확인",
+            "text": "공개 페이지와 모바일에서 과제 선택, 기록 읽기, 인수인계 다운로드를 확인했습니다."
+          }
+        ]
+      },
+      "2026-11-05": {
+        "title": "사용 안내와 대화 기록 도구 추가",
+        "entries": [
+          {
+            "title": "사진과 영상으로 보는 작업 자료",
+            "text": "기존 공개 사진과 시연 영상을 Board의 미디어 표시 예시로 연결했습니다.",
+            "media": [
+              "blog-home-photo",
+              "avatar-video-example"
+            ]
+          },
+          {
+            "title": "개인 기록 보관",
+            "text": "대화 턴과 선별 프롬프트를 개인 JSON 파일로 보관하는 흐름을 추가하고 공개 Board와의 경계를 정리했습니다.",
+            "link": {
+              "label": "Board 사용법",
+              "url": "/workbench/guide/"
+            }
+          }
+        ]
+      },
+      "2026-12-06": {
+        "title": "날짜와 목표로 탐색하는 Board 개편",
+        "entries": [
+          {
+            "title": "두 가지 탐색 경로",
+            "text": "History에서는 여러 날짜의 자료를 열어 비교하고, Goals에서는 목표별 과제와 완료 기준을 펼쳐 볼 수 있습니다.",
+            "link": {
+              "label": "새 Board 사용법",
+              "url": "/workbench/guide/"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "mesh-avatar": {
+    "root": "한 장의 그림으로 자연스럽게 움직이는 방송 아바타 만들기",
+    "groups": [
+      {
+        "title": "얼굴과 몸의 움직임",
+        "tasks": [
+          "mesh-head-benchmark",
+          "mesh-material-integrity",
+          "mesh-head-neck-rig",
+          "mesh-expression-body-motion"
+        ]
+      },
+      {
+        "title": "방송과 배포",
+        "tasks": [
+          "mesh-tracking-output",
+          "mesh-release-workflow"
+        ]
+      },
+      {
+        "title": "연구 결과 검토",
+        "tasks": [
+          "mesh-public-record",
+          "mesh-workflow-review-20261106",
+          "mesh-head-target-editor-study-20261109"
+        ]
+      }
+    ],
+    "days": {
+      "2026-11-05": {
+        "title": "비교할 움직임 정하기",
+        "entries": [
+          {
+            "title": "초기 아바타 시연",
+            "text": "Board를 열면서 이전에 공개한 시연을 연결했습니다. 눈·입·고개와 상체가 어떻게 반응했는지 볼 수 있습니다.",
+            "media": [
+              "mesh-initial-demo"
+            ]
+          },
+          {
+            "title": "고개·목·시선 비교",
+            "text": "움직임 비교의 출발점으로 기존 자세 연구를 연결했습니다.",
+            "media": [
+              "mesh-hiyori-yaw-study"
+            ],
+            "link": {
+              "label": "고개 움직임 비교 연구",
+              "url": "/research/hiyori-silver-braid-head-motion-study/"
+            }
+          }
+        ]
+      },
+      "2026-11-06": {
+        "title": "원화 보존과 동작 품질 검토",
+        "entries": [
+          {
+            "title": "정면과 회전을 따로 보기",
+            "text": "정면에서 원화의 인상을 살리는 성과와 회전·허리·머리카락 움직임에서 남은 문제를 구분했습니다."
+          },
+          {
+            "title": "제작 흐름 그림",
+            "text": "기준 원화 확정부터 정면 검수와 움직임 검수까지의 과정을 정리했습니다.",
+            "figure": {
+              "src": "/assets/images/avatar-workflow-review/workflow.svg",
+              "alt": "기준 원화와 소재에서 정면과 동작 검수로 이어지는 제작 순서"
+            },
+            "link": {
+              "label": "원화 보존과 움직임 연구",
+              "url": "/research/avatar-workflow-art-and-motion-review/"
+            }
+          }
+        ]
+      },
+      "2026-11-09": {
+        "title": "고개 자세 편집 절차 설계",
+        "entries": [
+          {
+            "title": "자세별 편집과 재생 검수",
+            "text": "기준 자세를 고정하고 부분을 수정한 뒤 같은 입력을 다시 재생하는 절차를 제안했습니다. 당시 편집기는 설계 단계였습니다."
+          },
+          {
+            "title": "편집 흐름 그림",
+            "text": "어느 단계에서 사람이 형태를 수정하고 결과를 다시 비교하는지 살펴볼 수 있습니다.",
+            "figure": {
+              "src": "/assets/images/avatar-head-targets/editor-workflow.svg",
+              "alt": "자세 고정, 국소 편집, 같은 입력 재생과 후보 반영을 연결한 흐름도"
+            },
+            "link": {
+              "label": "목표 얼굴과 시각 편집 연구",
+              "url": "/research/avatar-head-targets-and-visual-editing/"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

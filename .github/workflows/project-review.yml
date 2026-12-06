@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '_data/workbench.json'
+      - '_data/board_map.json'
       - 'workbench/**'
       - 'js/workbench.js'
       - 'css/workbench.css'
@@ -26,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/test-workbench.mjs
+      - run: npm run test:workbench
       - run: node scripts/workbench.mjs validate
       - name: Record exact-version project review
         env:

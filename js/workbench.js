@@ -1,46 +1,281 @@
-(() => {
-  'use strict';
-  const root = document.querySelector('[data-workbench]'); if (!root) return;
-  const $ = id => document.getElementById(id);
-  const labels = { planned:'계획', ready:'진행 가능', active:'작업 중', review:'검토 대기', blocked:'진행 보류', complete:'완료', cancelled:'취소' };
-  const roles = { coordinator:'조정', researcher:'조사', builder:'구현', reviewer:'검토' };
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safeMediaPath = value => typeof value === 'string' && /^\/assets\/(?:images|videos)\/[a-zA-Z0-9/_-]+\.(?:webp|png|jpe?g|svg|mp4|webm)$/.test(value);
-  let data, view = 'board', selected;
-  const project = () => data.projects.find(p => p.id === $('wb-project').value) ?? data.projects[0];
-  const tasks = () => data.tasks.filter(t => t.project_id === project().id);
-  function available(t) { return ['planned','ready'].includes(t.status) && project().status === 'active' && t.attempts < project().policy.max_attempts && t.depends_on.every(id => data.tasks.find(x => x.id === id)?.status === 'complete'); }
-  function card(t) { const dependencies = t.depends_on.map(id => data.tasks.find(x => x.id === id)); return `<button type="button" class="wb-card" data-task="${esc(t.id)}" aria-pressed="${selected === t.id}"><span class="wb-state" data-state="${esc(t.status)}">${esc(labels[t.status])}${available(t) ? ' · 바로 이어갈 수 있어요' : ''}</span><strong>${esc(t.title)}</strong><span class="wb-caption">${esc(roles[t.role])} · ${esc(t.id)}</span>${view === 'flow' ? `<span class="wb-dependency">${dependencies.length ? '← ' + dependencies.map(d => esc(d.title)).join(' · ') : '시작 작업'}</span>` : ''}</button>`; }
-  function detail(t) {
-    if (!t) { $('wb-detail').innerHTML = ''; return; }
-    $('wb-detail').innerHTML = `<div class="wb-detail"><span class="wb-state" data-state="${esc(t.status)}">${esc(labels[t.status])}</span><h2>${esc(t.title)}</h2><p>${esc(t.description)}</p><h3>완료 기준</h3><ul>${t.acceptance.map(a => `<li>${esc(a)}</li>`).join('')}</ul><h3>선행 작업</h3><p>${t.depends_on.length ? t.depends_on.map(id => esc(data.tasks.find(x => x.id === id).title)).join('<br>') : '선행 작업 없이 시작할 수 있습니다.'}</p>${t.blocked_reason ? `<h3>진행을 기다리는 이유</h3><p>${esc(t.blocked_reason)}</p>` : ''}<h3>확인한 근거</h3>${t.evidence.length ? `<ul>${t.evidence.map(e => `<li>${esc(e.summary)}<br><span class="wb-caption">${esc(e.checked_on)} · ${esc(e.ref)}</span></li>`).join('')}</ul>` : '<p>아직 등록된 검증 근거가 없습니다.</p>'}<p class="wb-caption">시도 ${t.attempts}/${project().policy.max_attempts}${t.owner ? ' · 담당 ' + esc(t.owner) : ''}</p><button type="button" class="wb-action" id="wb-copy">에이전트 작업 지침 복사</button><button type="button" class="wb-action" id="wb-download">인수인계 JSON 받기</button><p class="wb-caption">현재 목표·완료 조건·근거·참고 자료를 함께 전달합니다.</p></div>`;
-    $('wb-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(handoff(t), null, 2)); $('wb-message').textContent = '선택한 작업의 인수인계 내용을 복사했습니다.'; } catch { $('wb-message').textContent = '복사 권한을 사용할 수 없습니다. 인수인계 JSON을 내려받아 주세요.'; } });
-    $('wb-download').addEventListener('click', () => { const url = URL.createObjectURL(new Blob([JSON.stringify(handoff(t), null, 2)], {type:'application/json'})); const a = document.createElement('a'); a.href = url; a.download = `${t.id}-handoff.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); });
+const stateLabels = {
+  planned: '예정', ready: '착수 가능', active: '진행 중', review: '검토 중',
+  blocked: '보류', complete: '완료', cancelled: '취소',
+};
+const refLabels = {candidate:'후보', documented:'문서 검토', tested:'실험 검증', adopted:'사용 중', rejected:'제외'};
+const localAsset = /^\/assets\/(images|videos)\/[\w/-]+\.(webp|png|jpe?g|svg|mp4|webm)$/;
+const articlePath = /^\/(?:research|workbench|projects|notes|play)\/(?:[a-z0-9-]+\/)*$/;
+const isClosed = task => ['complete', 'cancelled'].includes(task.status);
+
+// Dates and work items come from the ledger. Editorial labels are optional.
+export function historyDays(events, projectId, notes = {}) {
+  const dates = new Map();
+  for (const event of events) {
+    if (event.project_id !== projectId) continue;
+    if (!dates.has(event.on)) dates.set(event.on, []);
+    dates.get(event.on).push(event);
   }
-  function handoff(t) { const p = project(); return { schema_version:1, revision:data.revision, project:p, task:t, references:data.references.filter(r => p.reference_ids.includes(r.id)), reading_order:['AGENTS.md','docs/BLOG_OPERATIONS_HANDOFF.md','docs/PROJECT_WORKFLOW.md','DECISIONS.md','TASKS.md'], instructions:'Restore current state from the repository. Respect scope and publication policy. Read relevant sources only. Submit evidence for a separate reviewer; coordinator integrates shared files.' }; }
-  function render() {
-    const p = project(), list = tasks(); if (!list.some(t => t.id === selected)) selected = list.find(available)?.id ?? list[0]?.id;
-    const complete = list.filter(t => t.status === 'complete').length;
-    $('wb-project-summary').innerHTML = `<section class="wb-summary"><div><h2>${esc(p.title)}</h2><p>${esc(p.goal)}</p><div class="wb-counts"><span>완료 ${complete}/${list.length}개 작업</span><span>진행 가능 ${list.filter(available).length}</span><span>보류 ${list.filter(t => t.status === 'blocked').length}</span></div></div><div class="wb-next"><span class="wb-caption">다음으로 이어갈 일</span><p>${esc(p.next_step)}</p><span class="wb-caption">기록 갱신 ${esc(p.updated_on)}</span></div></section>`;
-    const media = (p.media ?? []).filter(m => safeMediaPath(m.src) && (m.kind === 'image' || (m.kind === 'video' && safeMediaPath(m.poster))));
-    root.querySelector('.wb-media-section').hidden = media.length === 0;
-    $('wb-media').innerHTML = media.map(m => `<figure class="wb-media-card">${m.kind === 'image' ? `<img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async">` : `<video controls preload="none" playsinline poster="${esc(m.poster)}" aria-label="${esc(m.alt)}"><source src="${esc(m.src)}" type="${m.src.endsWith('.webm') ? 'video/webm' : 'video/mp4'}">이 브라우저는 영상을 재생할 수 없습니다.</video>`}<figcaption><strong>${esc(m.title)}</strong><span>${esc(m.caption)}</span></figcaption></figure>`).join('');
-    if (view === 'references') {
-      const refs = data.references.filter(r => p.reference_ids.includes(r.id));
-      $('wb-view').innerHTML = refs.length ? refs.map(r => `<article class="wb-reference"><p class="wb-caption">${esc({candidate:'후보',documented:'문서 검토',tested:'실험 검증',adopted:'사용 중',rejected:'제외'}[r.status])} · 확인 ${esc(r.checked_on)}</p><h3><a href="${esc(r.url)}" rel="noopener noreferrer" target="_blank">${esc(r.title)} ↗</a></h3><p>${esc(r.purpose)}</p><p class="wb-caption">${esc(r.limits)}</p><p class="wb-caption">확인 버전: ${esc(r.revision ?? '커밋 고정 전 · 도입 시 재확인')}</p></article>`).join('') : '<p class="wb-empty">연결된 참고 저장소가 없습니다.</p>';
-    } else if (view === 'flow') {
-      const levels = new Map(); function level(t) { if (levels.has(t.id)) return levels.get(t.id); const n = t.depends_on.length ? Math.max(...t.depends_on.map(id => level(list.find(x => x.id === id)))) + 1 : 0; levels.set(t.id,n); return n; } list.forEach(level);
-      $('wb-view').innerHTML = `<div class="wb-flow" aria-label="선행 작업에 따른 흐름">${[...new Set(levels.values())].sort((a,b) => a-b).map(n => `<div><p class="wb-flow-step">${n === 0 ? '시작' : '↓ 연결 단계 ' + n}</p><div class="wb-flow-level">${list.filter(t => levels.get(t.id) === n).map(card).join('')}</div></div>`).join('')}</div>`;
-    } else {
-      const groups = [['이어갈 작업',['planned','ready']],['진행과 검토',['active','review']],['기다리는 작업',['blocked']],['마친 작업',['complete','cancelled']]];
-      $('wb-view').innerHTML = `<div class="wb-board">${groups.map(([name,states]) => { const rows = list.filter(t => states.includes(t.status)); return `<section class="wb-column"><h3>${name} · ${rows.length}</h3>${rows.length ? rows.map(card).join('') : '<p class="wb-empty">등록된 작업이 없습니다.</p>'}</section>`; }).join('')}</div>`;
+  return Array.from(dates).sort(([a],[b]) => a.localeCompare(b)).map(([date, records]) => ({
+    date, records, title:notes[date]?.title, entries:notes[date]?.entries ?? [],
+  }));
+}
+
+export function goalGroups(tasks, groups = []) {
+  const remaining = new Map(tasks.filter(t => !isClosed(t)).map(t => [t.id,t]));
+  const result = [];
+  for (const group of groups) {
+    const members = [];
+    for (const id of group.tasks) {
+      if (remaining.has(id)) members.push(remaining.get(id));
+      remaining.delete(id);
     }
-    root.querySelectorAll('[data-task]').forEach(button => button.addEventListener('click', () => { selected = button.dataset.task; root.querySelectorAll('[data-task]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.task === selected))); detail(list.find(t => t.id === selected)); }));
-    detail(list.find(t => t.id === selected));
-    $('wb-events').innerHTML = data.events.filter(e => e.project_id === p.id).slice(-8).reverse().map(e => `<li><time datetime="${esc(e.on)}">${esc(e.on)}</time><span>${esc(e.summary)}</span></li>`).join('') || '<li>아직 등록된 변경 기록이 없습니다.</li>';
-    $('wb-message').textContent = `${p.title} · 작업 기록 버전 ${data.revision} · ${view === 'board' ? '작업 보드' : view === 'flow' ? '연결 흐름' : '참고 저장소'}`;
+    if (members.length) result.push({title:group.title, tasks:members});
   }
-  fetch(root.dataset.source, {cache:'no-store'}).then(r => { if (!r.ok) throw new Error('fetch'); return r.json(); }).then(json => { if (json.schema_version !== 1 || json.revision !== Number(root.dataset.revision) || !Array.isArray(json.projects) || !json.projects.length) throw new Error('schema/version'); data = json; const requested = new URLSearchParams(location.search).get('project'); if (data.projects.some(p => p.id === requested)) $('wb-project').value = requested; render(); }).catch(() => { $('wb-message').textContent = '작업 기록을 불러오지 못했거나 배포 버전이 달라졌습니다. 페이지를 다시 열거나 AI용 작업 데이터를 확인해 주세요.'; });
-  $('wb-project').addEventListener('change', () => { if (!data) return; const url = new URL(location.href); url.searchParams.set('project', $('wb-project').value); history.replaceState(null, '', url); render(); });
-  root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { if (!data) return; view = b.dataset.view; root.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); }));
-})();
+  if (remaining.size) result.push({title:'이어갈 과제', tasks:Array.from(remaining.values())});
+  const closed = tasks.filter(isClosed);
+  if (closed.length) result.push({title:'마친 작업', tasks:closed, archive:true});
+  return result;
+}
+
+function element(tag, className = '', text = '') {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+function stopPlayback(node) {
+  node.querySelectorAll('video').forEach(video => { if (!video.paused) video.pause(); });
+}
+function textList(values) {
+  const list = element('ul');
+  values.forEach(v => list.append(element('li', '', v)));
+  return list;
+}
+
+export function mountBoard(root, data, editorial) {
+  const find = selector => root.querySelector(selector);
+  const picker = find('#wb-project'), area = find('#wb-view'), extras = find('#wb-extras');
+  const viewport = find('#wb-viewport'), message = find('#wb-message');
+  const views = Array.from(root.querySelectorAll('[data-view]'));
+  const params = new URLSearchParams(location.search);
+  let currentView = params.get('view') === 'goals' ? 'goals' : 'history';
+  if (data.projects.some(p => p.id === params.get('project'))) picker.value = params.get('project');
+  const byTask = new Map(data.tasks.map(t => [t.id,t]));
+  const panels = new Map(), resources = new Map();
+  let visible, resource, serial = 0;
+
+  function branch(parent, level, label, build, {open=false, meta='', state=''} = {}) {
+    const wrapper = element('div','wb-branch'), button = element('button','wb-node');
+    const children = element('div','wb-children');
+    wrapper.dataset.level = level; button.type = 'button';
+    children.id = 'wb-branch-' + (++serial);
+    button.setAttribute('aria-controls',children.id);
+    if (meta) {
+      const tag = element(level === 'date' ? 'time' : 'span', level === 'date' ? 'wb-date' : 'wb-state',meta);
+      if (level === 'date') tag.dateTime = meta;
+      if (state) tag.dataset.state = state;
+      button.append(tag);
+    }
+    button.append(element('span','wb-node-label',label));
+    let built = false;
+    function expand(expanded) {
+      if (expanded && !built) { build(children); built = true; }
+      if (!expanded && built) stopPlayback(children);
+      children.hidden = !expanded;
+      button.setAttribute('aria-expanded',String(expanded));
+    }
+    expand(open);
+    button.addEventListener('click', () => expand(children.hidden));
+    wrapper.append(button,children); parent.append(wrapper);
+  }
+  function mediaFigure(m) {
+    if (!localAsset.test(m.src)) return null;
+    const figure = element('figure','wb-media-card');
+    if (m.kind === 'video') {
+      if (!localAsset.test(m.poster)) return null;
+      const video = element('video');
+      video.controls = true; video.playsInline = true; video.preload = 'none';
+      video.poster = m.poster; video.src = m.src; video.setAttribute('aria-label',m.alt);
+      figure.append(video);
+    } else {
+      const image = element('img');
+      image.alt = m.alt; image.loading = 'lazy'; image.decoding = 'async'; image.src = m.src;
+      figure.append(image);
+    }
+    if (m.title || m.caption) {
+      const cap = element('figcaption');
+      if (m.title) cap.append(element('strong','',m.title));
+      if (m.caption) cap.append(element('span','',m.caption));
+      figure.append(cap);
+    }
+    return figure;
+  }
+  function buildHistory(tree,p,map) {
+    const days = historyDays(data.events,p.id,map.days);
+    if (!days.length) tree.append(element('p','wb-empty','아직 이 프로젝트의 날짜별 기록이 없습니다.'));
+    for (const day of days) {
+      const lastTask = byTask.get(day.records.findLast(e => e.task_id)?.task_id);
+      branch(tree,'date',day.title || lastTask?.title || '프로젝트 기록',children => {
+        for (const entry of day.entries) {
+          branch(children,'record',entry.title,container => {
+            const body = element('div','wb-leaf');
+            body.append(element('p','',entry.text));
+            for (const id of entry.media ?? []) {
+              const medium = p.media?.find(m => m.id === id);
+              const figure = medium && mediaFigure(medium);
+              if (figure) body.append(figure);
+            }
+            if (entry.figure) {
+              const figure = mediaFigure(entry.figure);
+              if (figure) body.append(figure);
+            }
+            if (entry.link && articlePath.test(entry.link.url)) {
+              const link = element('a','',entry.link.label);
+              link.href = entry.link.url; body.append(link);
+            }
+            container.append(body);
+          });
+        }
+        branch(children,'record','이날의 작업 기록 · '+day.records.length,container => {
+          const body = element('div','wb-leaf'); body.append(textList(day.records.map(e => e.summary)));
+          container.append(body);
+        });
+      },{meta:day.date});
+    }
+  }
+  function handoff(t,p) {
+    return {
+      schema_version:1, revision:data.revision, project:p, task:t,
+      dependencies:t.depends_on.map(id => byTask.get(id)),
+      references:data.references.filter(r => p.reference_ids.includes(r.id)),
+      reading_order:['AGENTS.md','docs/BLOG_OPERATIONS_HANDOFF.md','docs/PROJECT_WORKFLOW.md','DECISIONS.md','TASKS.md'],
+      instructions:'Restore current state from the repository. Respect scope and publication policy. Read relevant sources only. Submit evidence for a separate reviewer; coordinator integrates shared files.',
+    };
+  }
+  function taskDetail(t,p) {
+    const body = element('div','wb-leaf wb-detail');
+    body.append(element('p','',t.description),element('h4','','완료 기준'),textList(t.acceptance));
+    if (t.depends_on.length) {
+      body.append(element('h4','','선행 작업'),textList(t.depends_on.map(id => {
+        const dep = byTask.get(id); return dep.title+' · '+stateLabels[dep.status];
+      })));
+    }
+    if (t.blocked_reason) body.append(element('h4','','보류 사유'),element('p','',t.blocked_reason));
+    body.append(element('h4','','검증 근거'));
+    if (t.evidence.length) body.append(textList(t.evidence.map(e => e.checked_on+' · '+e.summary+' ('+e.ref+')')));
+    else body.append(element('p','wb-empty','등록된 검증 근거가 아직 없습니다.'));
+    body.append(element('p','wb-caption','시도 '+t.attempts+'/'+p.policy.max_attempts+(t.owner?' · 담당 '+t.owner:'')));
+    const copy = element('button','wb-action','작업 지침 복사'), download = element('button','wb-action','인수인계 JSON 받기');
+    copy.type = download.type = 'button';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(handoff(t,p),null,2));
+        message.textContent = '작업 지침을 복사했습니다.';
+      } catch { message.textContent = '복사가 허용되지 않았습니다. 인수인계 JSON 받기를 이용하세요.'; }
+    });
+    download.addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(handoff(t,p),null,2)],{type:'application/json'}));
+      const a = element('a'); a.href=url; a.download=t.id+'-handoff.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url),1000);
+    });
+    body.append(copy,download); return body;
+  }
+  function buildGoals(tree,p,map) {
+    const groups = goalGroups(data.tasks.filter(t => t.project_id === p.id),map.groups);
+    branch(tree,'root',map.root || p.goal,topics => {
+      if (!groups.length) topics.append(element('p','wb-empty','등록된 과제가 없습니다.'));
+      groups.forEach((group,index) => {
+        branch(topics,'group',group.title,items => {
+          group.tasks.forEach(t => branch(items,'task',t.title,detail => detail.append(taskDetail(t,p)),
+            {meta:stateLabels[t.status],state:t.status}));
+        },{open:index === 0 && !group.archive});
+      });
+    },{open:true});
+  }
+  function disclosure(parent,title) {
+    const details = element('details');
+    details.append(element('summary','',title));
+    details.addEventListener('toggle',() => { if (!details.open) stopPlayback(details); });
+    parent.append(details); return details;
+  }
+  function buildResources(p,map) {
+    const box=element('div','wb-resources');
+    const refs=data.references.filter(r => p.reference_ids.includes(r.id));
+    if(refs.length) {
+      const list=disclosure(box,'참고 저장소 · '+refs.length);
+      for(const r of refs) {
+        const article=element('article','wb-reference'),link=element('a','',r.title);
+        link.href=r.url; article.append(link,element('p','',r.purpose),element('p','wb-caption',r.limits),
+          element('p','wb-caption',refLabels[r.status]+' · '+r.checked_on+' · '+(r.revision || '확인 버전 미지정')));
+        list.append(article);
+      }
+    }
+    const attached=new Set(Object.values(map.days ?? {}).flatMap(day => day.entries.flatMap(e => e.media ?? [])));
+    const other=(p.media ?? []).filter(m => !attached.has(m.id));
+    if(other.length) {
+      const list=disclosure(box,'추가 프로젝트 미디어 · '+other.length);
+      for(const medium of other) { const fig=mediaFigure(medium); if(fig) list.append(fig); }
+    }
+    return box;
+  }
+  function navigate(updateURL) {
+    const p=data.projects.find(p => p.id === picker.value) || data.projects[0], map=editorial[p.id] || {};
+    const key=p.id+'/'+currentView;
+    if(visible && visible.key!==key){
+      visible.scroll=viewport.scrollLeft; stopPlayback(visible.node); visible.node.hidden=true;
+    }
+    if(!panels.has(key)){
+      const node=element('div','wb-panel'),tree=element('div','wb-tree');
+      tree.dataset.kind=currentView;
+      if(currentView==='goals')buildGoals(tree,p,map); else buildHistory(tree,p,map);
+      node.append(tree);area.append(node);panels.set(key,{key,node,scroll:0});
+    }
+    visible=panels.get(key);visible.node.hidden=false;viewport.scrollLeft=visible.scroll;
+    if(resource && resource!==resources.get(p.id)){stopPlayback(resource);resource.hidden=true;}
+    if(!resources.has(p.id)){const node=buildResources(p,map);extras.append(node);resources.set(p.id,node);}
+    resource=resources.get(p.id);resource.hidden=false;
+    const summary=find('#wb-project-summary');
+    summary.replaceChildren(element('h2','',p.title),element('p','',currentView==='goals'?p.next_step:p.goal));
+    for(const b of views)b.setAttribute('aria-pressed',String(b.dataset.view===currentView));
+    message.textContent=p.title+' · '+(currentView==='goals'?'Goals':'History')+' · 기록 갱신 '+p.updated_on;
+    if(updateURL){
+      const url=new URL(location.href);
+      url.searchParams.set('project',p.id);url.searchParams.set('view',currentView);
+      window.history.replaceState(null,'',url);
+    }
+  }
+  const scales=[0.75,1,1.25,1.5];let scale=1;
+  const zoomControls=Array.from(root.querySelectorAll('[data-zoom]'));
+  function resizeMap(){
+    const factor=scales[scale];area.style.zoom=String(factor);
+    area.style.width=factor>1 ? viewport.clientWidth+'px' : '';
+    for(const b of zoomControls){
+      if(b.dataset.zoom==='reset')b.textContent=Math.round(100*factor)+'%';
+      b.disabled=(b.dataset.zoom==='in' && scale===scales.length-1)||(b.dataset.zoom==='out' && scale===0);
+    }
+  }
+  zoomControls.forEach(b=>b.addEventListener('click',()=>{
+    scale=b.dataset.zoom==='reset'?1:Math.max(0,Math.min(scales.length-1,scale+(b.dataset.zoom==='in'?1:-1)));
+    resizeMap();
+  }));
+  if(typeof ResizeObserver==='function')new ResizeObserver(resizeMap).observe(viewport);
+  views.forEach(b => b.addEventListener('click',() => {
+    if(currentView!==b.dataset.view){currentView=b.dataset.view;navigate(true);}
+  }));
+  picker.addEventListener('change',()=>navigate(true));navigate(false);resizeMap();
+}
+
+async function start(root) {
+  try {
+    const response = await fetch(root.dataset.source,{cache:'no-store'});
+    if (!response.ok) throw new Error('state');
+    const data = await response.json();
+    if(data.schema_version!==1 || data.revision!==Number(root.dataset.revision) || !data.projects?.length)throw new Error('version');
+    mountBoard(root,data,JSON.parse(root.dataset.map));
+  } catch {
+    root.querySelector('#wb-message').textContent='기록을 불러오지 못했거나 배포 버전이 다릅니다. 새로고침하거나 아래 공개 작업 데이터를 확인해 주세요.';
+  }
+}
+if(typeof document!=='undefined'){
+  const root=document.querySelector('[data-workbench]');if(root)start(root);
+}
