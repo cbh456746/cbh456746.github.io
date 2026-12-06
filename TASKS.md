@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-06) · Research post withdrawal
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-41 | complete | Withdraw the latest Kaling post at the owner's request. | Remove its article and two illustrations and restore the previous avatar research link on Home. |
+
 ## Maintenance (2026-12-06) · Kaling research rewrite
 
 | ID | Status | Task | Acceptance criteria |
