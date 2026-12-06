@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-06) · Kaling research rewrite
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-40 | complete | Replace the Kaling post with a new explanation of the main motion problem and its verification. | Document the work of the previous day, distinguish movement tests from combined poses, and explain what offline results establish. Publish only original explanatory figures and update Home and Research. |
+
 ## Maintenance (2026-12-06) · Kaling motion research
 
 | ID | Status | Task | Acceptance criteria |
