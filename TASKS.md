@@ -6,7 +6,6 @@ Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
 | ID | Status | Task | Acceptance criteria |
 |---|---|---|---|
-| M-44 | complete | Make Mesh Avatar findings and next tests easier to scan. | Show the dated public pose comparison on entry, emphasize each finding, and present the next pose test in three steps. Keep detailed criteria, evidence and handoff accessible. |
 | M-43 | complete | Update the Mesh Avatar project history and goals. | Distinguish early device tracking from the latest local replay, explain the next pose test and the outstanding broadcast checks, and publish reviewed text summaries. |
 
 ## Maintenance (2026-12-06) · Board project maps
