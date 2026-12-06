@@ -102,6 +102,8 @@
 .wb-media-card { margin: .8rem 0; max-width: 42rem; }
 .wb-media-card img, .wb-media-card video { display: block; max-width: 100%; width: auto; height: auto; max-height: 30rem; object-fit: contain; border-radius: .35rem; }
 .wb-media-card video { width: 100%; }
+.wb-image-link { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
+.wb-media-card:has(.wb-image-link) figcaption { line-height: 1.5; }
 .wb-media-card figcaption { margin: .4rem 0; color: var(--muted); font-size: .85rem; }
 .wb-media-card figcaption strong, .wb-media-card figcaption span { display: block; }
 #wb-extras details { border-bottom: 1px solid var(--line); padding: .65rem 0; }

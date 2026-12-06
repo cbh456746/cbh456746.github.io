@@ -88,7 +88,7 @@ export function mountBoard(root, data, editorial) {
     button.addEventListener('click', () => expand(children.hidden));
     wrapper.append(button,children); parent.append(wrapper);
   }
-  function mediaFigure(m) {
+  function mediaFigure(m, caption = m.caption, enlarge = false) {
     if (!localAsset.test(m.src)) return null;
     const figure = element('figure','wb-media-card');
     if (m.kind === 'video') {
@@ -100,15 +100,35 @@ export function mountBoard(root, data, editorial) {
     } else {
       const image = element('img');
       image.alt = m.alt; image.loading = 'lazy'; image.decoding = 'async'; image.src = m.src;
-      figure.append(image);
+      if (enlarge) {
+        const link = element('a','wb-image-link');
+        link.href = m.src; link.target = '_blank'; link.rel = 'noopener';
+        link.setAttribute('aria-label',m.alt+' · 원본 이미지 열기 (새 탭)');
+        link.title = '원본 이미지 열기 (새 탭)';
+        link.append(image); figure.append(link);
+      } else figure.append(image);
     }
-    if (m.title || m.caption) {
+    if (m.title || caption) {
       const cap = element('figcaption');
       if (m.title) cap.append(element('strong','',m.title));
-      if (m.caption) cap.append(element('span','',m.caption));
+      if (caption) cap.append(element('span','',caption));
       figure.append(cap);
     }
     return figure;
+  }
+  function leafMedia(p,entry) {
+    const visuals = document.createDocumentFragment();
+    if (!entry) return visuals;
+    for (const id of entry.media ?? []) {
+      const medium = p.media?.find(m => m.id === id);
+      const figure = medium && mediaFigure(medium,entry.caption,Boolean(entry.caption));
+      if (figure) visuals.append(figure);
+    }
+    if (entry.figure) {
+      const figure = mediaFigure(entry.figure,entry.figure.caption,Boolean(entry.figure.caption));
+      if (figure) visuals.append(figure);
+    }
+    return visuals;
   }
   function buildHistory(tree,p,map) {
     const days = historyDays(data.events,p.id,map.days);
@@ -119,16 +139,9 @@ export function mountBoard(root, data, editorial) {
         for (const entry of day.entries) {
           branch(children,'record',entry.title,container => {
             const body = element('div','wb-leaf');
-            body.append(element('p','',entry.text));
-            for (const id of entry.media ?? []) {
-              const medium = p.media?.find(m => m.id === id);
-              const figure = medium && mediaFigure(medium);
-              if (figure) body.append(figure);
-            }
-            if (entry.figure) {
-              const figure = mediaFigure(entry.figure);
-              if (figure) body.append(figure);
-            }
+            const copy = element('p','',entry.text), visuals = leafMedia(p,entry);
+            if (entry.caption || entry.figure?.caption) body.append(visuals,copy);
+            else body.append(copy,visuals);
             if (entry.link && articlePath.test(entry.link.url)) {
               const link = element('a','',entry.link.label);
               link.href = entry.link.url; body.append(link);
@@ -137,7 +150,8 @@ export function mountBoard(root, data, editorial) {
           });
         }
         branch(children,'record','이날의 작업 기록 · '+day.records.length,container => {
-          const body = element('div','wb-leaf'); body.append(textList(day.records.map(e => e.summary)));
+          const body = element('div','wb-leaf');
+          body.append(leafMedia(p,day.entries[map.days?.[day.date]?.recordVisual]),textList(day.records.map(e => e.summary)));
           container.append(body);
         });
       },{meta:day.date});
@@ -152,9 +166,9 @@ export function mountBoard(root, data, editorial) {
       instructions:'Restore current state from the repository. Respect scope and publication policy. Read relevant sources only. Submit evidence for a separate reviewer; coordinator integrates shared files.',
     };
   }
-  function taskDetail(t,p) {
+  function taskDetail(t,p,visual) {
     const body = element('div','wb-leaf wb-detail');
-    body.append(element('p','',t.description),element('h4','','완료 기준'),textList(t.acceptance));
+    body.append(leafMedia(p,visual),element('p','',t.description),element('h4','','완료 기준'),textList(t.acceptance));
     if (t.depends_on.length) {
       body.append(element('h4','','선행 작업'),textList(t.depends_on.map(id => {
         const dep = byTask.get(id); return dep.title+' · '+stateLabels[dep.status];
@@ -186,7 +200,7 @@ export function mountBoard(root, data, editorial) {
       if (!groups.length) topics.append(element('p','wb-empty','등록된 과제가 없습니다.'));
       groups.forEach((group,index) => {
         branch(topics,'group',group.title,items => {
-          group.tasks.forEach(t => branch(items,'task',t.title,detail => detail.append(taskDetail(t,p)),
+          group.tasks.forEach(t => branch(items,'task',t.title,detail => detail.append(taskDetail(t,p,map.taskVisuals?.[t.id])),
             {meta:stateLabels[t.status],state:t.status}));
         },{open:index === 0 && !group.archive});
       });

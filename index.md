@@ -4,9 +4,9 @@ title: Home
 description: BH CHOI의 프로젝트, 탐구, 학습과 취향을 담는 개인 기록 공간.
 home_design: garden
 home_current:
-  task_id: M-43
+  task_id: M-45
   updated_on: '2026-12-06'
-  summary: 'Mesh Avatar Board에 초기 시제품의 실제 얼굴 추적, 최신 후보의 모의 재생 결과, 다음에 검증할 사선 자세를 정리했습니다.'
+  summary: 'Mesh Avatar Board의 세부 기록을 펼치면 실제 아바타 시연 영상과 얼굴 회전 비교 이미지를 볼 수 있습니다.'
 ---
 
 <section class="home-hero" aria-labelledby="home-title">
