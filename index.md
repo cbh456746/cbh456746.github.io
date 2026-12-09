@@ -4,9 +4,9 @@ title: Home
 description: BH CHOI의 프로젝트, 탐구, 학습과 취향을 담는 개인 기록 공간.
 home_design: garden
 home_current:
-  task_id: M-48
-  updated_on: '2026-12-07'
-  summary: 'Board에서 카링쨩 실시간 필기해설을 살펴보세요. 저장한 굿노트 필기에서 자막과 입 움직임을 확인했고, 다음은 실제 iPad·OBS 녹화입니다.'
+  task_id: M-49
+  updated_on: '2026-12-10'
+  summary: 'Play에 구글 안티그라비티와 Gemini AI 생태계, AI 에이전트 작업 구조를 간략히 정리한 소개글을 올렸습니다.'
 ---
 
 <section class="home-hero" aria-labelledby="home-title">

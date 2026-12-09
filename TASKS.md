@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-10) · AI ecosystem Play post
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-49 | complete | Publish an introductory Play post on Google Antigravity, the Gemini ecosystem, and AI agents. | Summarize Antigravity surfaces, Gemini API/SDK layers, extension/permission mechanisms, and practical caveats in `_posts/`, add reviewed context metadata, and update Home (`index.md`). |
+
 ## Maintenance (2026-12-07) · Kaling Goodnotes Board
 
 | ID | Status | Task | Acceptance criteria |
