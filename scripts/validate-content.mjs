@@ -25,6 +25,20 @@ function frontMatter(file) {
 }
 // A public analysis can only target one of the owner's Stars. Exchange-qualified
 // symbols are data, never a script URL or a free-form query parameter.
+const directory = JSON.parse(read(path.join(root, '_data/stock-tickers.json')));
+if (!/^\d{4}-\d{2}-\d{2}$/.test(directory.as_of)) errors.push('Stock: missing directory date');
+const directoryTickers = new Set();
+for (const market of ['NYSE', 'NASDAQ', 'AMEX', 'CBOE']) {
+  const tickers = directory.markets[market]?.split(' ') ?? [];
+  if (!tickers.length) errors.push('Stock: empty ticker directory for ' + market);
+  for (const ticker of tickers) {
+    if (!/^[A-Z]{1,5}(?:\.[A-Z])?$/.test(ticker) || directoryTickers.has(ticker)) {
+      errors.push('Stock: invalid or ambiguous ticker in ' + market);
+      break;
+    }
+    directoryTickers.add(ticker);
+  }
+}
 const starsFile = path.join(root, '_data/stock-stars.yml');
 const starSymbols = new Set();
 if (!fs.existsSync(starsFile)) errors.push('Stock: missing _data/stock-stars.yml');

@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-15) · Personal Watchlist
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-50 | complete | Add US tickers from the Stock Watchlist. | Resolve tickers against the local directory, select the corresponding chart, and allow browser-local removal and restoration. Preserve search, personal sorting, curated Stars and their analysis links. |
+
 ## Maintenance (2026-12-10) · AI ecosystem Play post
 
 | ID | Status | Task | Acceptance criteria |

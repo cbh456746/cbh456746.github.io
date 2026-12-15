@@ -91,7 +91,7 @@ Jekyll 컬렉션·Liquid 템플릿
 | Home의 바깥 구조 | `_layouts/soul.html` |
 | 공통 화면·반응형 디자인 | `css/site.css` |
 | 밝게·어둡게 전환 | `_includes/theme-toggle.html`, `js/theme.js`, `css/site.css`, `css/workbench-records.css` |
-| Stock의 Stars·차트·분석 글 | `_data/stock-stars.yml`, `stock.md`, `js/stock.js`, `_stock_analysis/`, `docs/STOCK_OPERATIONS.md` |
+| Stock의 Stars·차트·분석 글 | 공개 목록은 `_data/stock-stars.yml`, 개인 추가용 티커 명부는 `_data/stock-tickers.json`. 화면은 `stock.md`와 `js/stock.js`, 공개 Stars 분석 글은 `_stock_analysis/`. [명부 갱신과 검수](STOCK_OPERATIONS.md) |
 | 공통 HTML 구조 | `_layouts/default.html` |
 | 메뉴 항목 | `_data/navigation.yml`, `_includes/nav.html` |
 | 제목·메타 설명·canonical·CSS 연결 | `_includes/head.html` |

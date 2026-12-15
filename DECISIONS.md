@@ -207,3 +207,7 @@ On 2026-11-16 the owner requested that the reviewed presentation integration spe
 ### D-039 — Implement the slide capability instead of publishing a specification post
 
 On 2026-11-16 the owner clarified that D-038 misread the request. Remove the Notes specification post from the current site and add a reusable slide viewer to article authoring instead. Keep manual previous/count/next/enlarge controls, still images, mobile and keyboard support, and readable content without JavaScript. Record authoring instructions in the repository's content guide, not as a public Notes article. No real deck is published until the owner provides presentation material. This decision supersedes D-038's instruction to publish a post; normal Git deletion does not erase earlier Git history.
+
+### D-040 — Add personal tickers to the Stock Watchlist
+
+On 2026-12-15 the owner requested direct ticker entry above the Watchlist. Store personal additions in this browser alongside its existing order preference. Resolve bare tickers locally from a dated US symbol directory. Keep public Stars, analysis eligibility and shareable symbol links under the owner's control. Document the directory refresh procedure and show the browser-only scope before submission.

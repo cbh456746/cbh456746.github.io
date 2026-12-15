@@ -4,9 +4,9 @@ title: Home
 description: BH CHOI의 프로젝트, 탐구, 학습과 취향을 담는 개인 기록 공간.
 home_design: garden
 home_current:
-  task_id: M-49
-  updated_on: '2026-12-10'
-  summary: 'Play에 구글 안티그라비티와 Gemini AI 생태계, AI 에이전트 작업 구조를 간략히 정리한 소개글을 올렸습니다.'
+  task_id: M-50
+  updated_on: '2026-12-15'
+  summary: 'Stock에서 티커를 입력하면 관심 종목을 이 브라우저에 저장하고 바로 차트를 볼 수 있습니다.'
 ---
 
 <section class="home-hero" aria-labelledby="home-title">
@@ -28,7 +28,7 @@ home_current:
 <section class="home-current" aria-labelledby="home-current-title">
   <div class="home-current__heading"><p class="home-kicker">Currently exploring</p><h2 id="home-current-title">지금 만들어가는 것들</h2><p><time datetime="{{ page.home_current.updated_on }}">{{ page.home_current.updated_on | date: '%Y.%m.%d' }}</time><br>{{ page.home_current.summary }}</p></div>
   <div class="home-current__list">
-    <a class="home-project" href="{{ '/stock/' | relative_url }}"><span class="home-project__tag">Stock · Stars</span><h3>관심 종목과 분석을 한 화면에 <span aria-hidden="true">↗</span></h3><p>미국 상장 관심 종목의 USD 시세와 차트를 살펴보고, 종목별 분석 기록을 이어갑니다.</p><span class="home-project__status">검색·맨 아래 이동을 포함한 개인 순서 편집 공개 · 분석 글은 준비 중</span></a>
+    <a class="home-project" href="{{ '/stock/' | relative_url }}"><span class="home-project__tag">Stock · Stars</span><h3>관심 종목과 분석을 한 화면에 <span aria-hidden="true">↗</span></h3><p>미국 상장 종목의 USD 시세와 차트를 살펴보고, 내 관심 종목을 원하는 순서로 정리하세요.</p><span class="home-project__status">티커 추가·삭제와 순서 편집은 브라우저별로 저장됩니다.</span></a>
     <a class="home-project" href="{{ '/workbench/' | relative_url }}?project=kaling-goodnotes-live"><span class="home-project__tag">Operations · Board</span><h3>카링쨩의 굿노트 필기해설 <span aria-hidden="true">↗</span></h3><p>History에서 필기 판독과 자막 시험을, Goals에서 실제 방송까지 남은 과제를 확인하세요.</p><span class="home-project__status">다음 검증 · 실제 iPad와 OBS 로컬 녹화</span></a>
     <a class="home-project" href="{{ '/research/avatar-head-targets-and-visual-editing/' | relative_url }}"><span class="home-project__tag">Projects · Mesh Avatar Studio</span><h3>한 장의 그림을 움직이는 아바타로 <span aria-hidden="true">↗</span></h3><p>고개를 돌려도 같은 얼굴로 보이려면 무엇을 그려야 할까요? 방향별 원화와 자세를 비교하는 방법을 연구 노트에서 살펴봅니다.</p><span class="home-project__status">현재 검증 목표 · 한쪽 사선의 볼·턱선과 앞머리 가림</span></a>
     <a class="home-project" href="{{ '/projects/mopago/' | relative_url }}"><span class="home-project__tag">Projects · Mopago</span><h3>한글 모아모아의 다음 수 찾기 <span aria-hidden="true">↗</span></h3><p>게임판과 보유 조각을 입력하면 다음 배치를 추천하는 독립 웹 도구.</p></a>

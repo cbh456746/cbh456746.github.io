@@ -13,8 +13,23 @@ permalink: /stock/
   {% if stars.size > 0 %}
   <div class="stock-workspace">
     <aside class="stock-sidebar" aria-labelledby="stock-stars-title">
-      <div class="stock-sidebar__heading"><div><p class="eyebrow">Watchlist</p><h2 id="stock-stars-title">Stars <span>{{ stars.size }}</span></h2></div><span class="stock-currency">USD</span></div>
+      <div class="stock-sidebar__heading">
+        <div><p class="eyebrow">Watchlist</p><h2 id="stock-stars-title">Stars <span data-stock-count>{{ stars.size }}</span></h2></div>
+        <div class="stock-sidebar__actions">
+          <span class="stock-currency">USD</span>
+          <button class="stock-add-toggle" type="button" data-stock-add-toggle aria-expanded="false" aria-controls="stock-add-form" hidden>＋ 추가</button>
+        </div>
+      </div>
       <div class="stock-sidebar__tools">
+        <form id="stock-add-form" class="stock-add-form" data-stock-add hidden>
+          <label for="stock-ticker">미국 상장 티커</label>
+          <div class="stock-add-row">
+            <input id="stock-ticker" class="stock-search" name="ticker" placeholder="예: IBM" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="stock-add-help stock-add-status" required>
+            <button type="submit">추가</button>
+          </div>
+          <p id="stock-add-help">이 브라우저에만 저장됩니다. 추가한 종목은 차트 위에서 삭제할 수 있습니다.</p>
+        </form>
+        <p id="stock-add-status" class="stock-add-status" role="status" aria-live="polite"></p>
         <input class="stock-search" type="search" data-stock-search aria-label="Stars 종목 검색" placeholder="이름 또는 티커 검색" autocomplete="off" spellcheck="false">
         <div class="stock-sidebar__controls"><select class="stock-sort-mode" data-stock-sort-mode aria-label="Stars 정렬 기준"><option value="default">기본 순서</option><option value="name-asc">이름 ↑</option><option value="name-desc">이름 ↓</option><option value="custom">내 순서</option></select><button class="stock-order-toggle" type="button" data-stock-order-toggle aria-pressed="false">순서 편집</button><button class="stock-order-reset" type="button" data-stock-order-reset hidden>초기화</button></div>
         <p class="stock-order-help" data-stock-order-help hidden>↑·↓·맨 아래 버튼으로 순서를 바꾸면 이 브라우저에 저장됩니다.</p>
@@ -32,7 +47,7 @@ permalink: /stock/
         </li>
         {% endfor %}
       </ol>
-      <p class="stock-data-note">시세 제공: <a href="https://www.tradingview.com/widget/" target="_blank" rel="noopener noreferrer">TradingView</a>. 미국 주식 위젯 시세는 지연 데이터입니다. 위젯을 열면 외부 서비스로 접속합니다.</p>
+      <p class="stock-data-note">시세 제공: <a href="https://www.tradingview.com/widget/" target="_blank" rel="noopener noreferrer">TradingView</a>. 미국 주식 위젯 시세는 지연 데이터입니다. 위젯을 열면 해당 종목 기호가 TradingView에 전달됩니다.</p>
     </aside>
     <div class="stock-detail">
       {% for star in stars %}
@@ -52,10 +67,19 @@ permalink: /stock/
         </div>
       </section>
       {% endfor %}
+      <section class="stock-panel" data-personal-panel hidden aria-labelledby="personal-stock-title">
+        <header class="stock-panel__heading">
+          <div><p class="eyebrow" data-personal-market></p><h2 id="personal-stock-title"></h2></div>
+          <button type="button" class="stock-remove" data-stock-remove>내 목록에서 삭제</button>
+        </header>
+        <div class="stock-chart" data-stock-chart></div>
+        <p class="stock-data-note">이 브라우저에 추가한 종목입니다. <a data-personal-source target="_blank" rel="noopener noreferrer">TradingView</a>에서 제공하는 지연 시세입니다.</p>
+      </section>
     </div>
   </div>
   {% else %}
   <p class="empty-state">아직 Stars에 등록된 종목이 없습니다. 소유자가 종목을 지정하면 목록과 차트가 공개됩니다.</p>
   {% endif %}
+  <script type="application/json" data-stock-tickers>{{ site.data['stock-tickers'] | jsonify }}</script>
 </section>
 <script src="{{ '/js/stock.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
