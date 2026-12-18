@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-19) · VioletRose production study
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-51 | complete | Document the VioletRose build and update Home. | Publish a Research article with matched pose comparisons, simulated motion, source attribution and rebuild evidence. Keep model files private and distinguish the SDK tests from live tracking. |
+
 ## Maintenance (2026-12-15) · Personal Watchlist
 
 | ID | Status | Task | Acceptance criteria |
