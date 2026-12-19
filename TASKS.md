@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-20) · Full-screen reaction study
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-53 | complete | Publish a separate project overview with a narrated video and update Home. | Show full-screen inputs, reaction timing, missed or delayed events, recording review and avatar integration limits. Use synthetic illustrations and link the earlier handwriting report. |
+
 ## Maintenance (2026-12-19) · Reading handwritten math over time
 
 | ID | Status | Task | Acceptance criteria |
