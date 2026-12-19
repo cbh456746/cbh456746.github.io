@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-19) · Reading handwritten math over time
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-52 | complete | Publish the local video analysis retrospective and update Home. | Provide a narrated Korean report with captions, time-linked examples, measured runtime, model limitations and next tests. Keep the original recording and model assets private. |
+
 ## Maintenance (2026-12-19) · VioletRose production study
 
 | ID | Status | Task | Acceptance criteria |

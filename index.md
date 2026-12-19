@@ -4,9 +4,9 @@ title: Home
 description: BH CHOI의 프로젝트, 탐구, 학습과 취향을 담는 개인 기록 공간.
 home_design: garden
 home_current:
-  task_id: M-51
+  task_id: M-52
   updated_on: '2026-12-19'
-  summary: '도트 캐릭터 VioletRose를 VTube Studio 모델로 제작하고, 고개를 기울일 때 진주가 둘로 보이던 원인을 찾았습니다.'
+  summary: '수학 풀이 영상 22문항을 다시 읽었습니다. 8을 쓴 뒤의 4초가 왜 오류 판정을 바꿨는지 영상으로 정리했습니다.'
 ---
 
 <section class="home-hero" aria-labelledby="home-title">
@@ -28,6 +28,7 @@ home_current:
 <section class="home-current" aria-labelledby="home-current-title">
   <div class="home-current__heading"><p class="home-kicker">Currently exploring</p><h2 id="home-current-title">지금 만들어가는 것들</h2><p><time datetime="{{ page.home_current.updated_on }}">{{ page.home_current.updated_on | date: '%Y.%m.%d' }}</time><br>{{ page.home_current.summary }}</p></div>
   <div class="home-current__list">
+    <a class="home-project" href="{{ '/research/math-video-review/' | relative_url }}"><span class="home-project__tag">Research · 수학 필기</span><h3>계산을 고친 걸까, 이어 쓴 걸까? <span aria-hidden="true">↗</span></h3><p>아이패드에 적힌 식을 시간순으로 비교하고, 22번에서 두 근을 구하지 않고도 98을 얻은 과정을 따라갑니다.</p><span class="home-project__status">5분 38초 영상 · 22문항 분석과 모델 평가</span></a>
     <a class="home-project" href="{{ '/stock/' | relative_url }}"><span class="home-project__tag">Stock · Stars</span><h3>관심 종목과 분석을 한 화면에 <span aria-hidden="true">↗</span></h3><p>미국 상장 종목의 USD 시세와 차트를 살펴보고, 내 관심 종목을 원하는 순서로 정리하세요.</p><span class="home-project__status">티커 추가·삭제와 순서 편집은 브라우저별로 저장됩니다.</span></a>
     <a class="home-project" href="{{ '/workbench/' | relative_url }}?project=kaling-goodnotes-live"><span class="home-project__tag">Operations · Board</span><h3>카링쨩의 굿노트 필기해설 <span aria-hidden="true">↗</span></h3><p>History에서 필기 판독과 자막 시험을, Goals에서 실제 방송까지 남은 과제를 확인하세요.</p><span class="home-project__status">다음 검증 · 실제 iPad와 OBS 로컬 녹화</span></a>
     <a class="home-project" href="{{ '/research/violet-rose-live2d/' | relative_url }}"><span class="home-project__tag">Research · Live2D</span><h3>VioletRose의 눈과 고개를 움직이기 <span aria-hidden="true">↗</span></h3><p>눈동자만 움직이는 장면과 턱이 어깨를 따라 기울어지는 장면을 16초 영상과 수정 전후 사진으로 살펴봅니다.</p><span class="home-project__status">모의 추적 481프레임 검수 · 실제 아이폰 추적은 다음 단계</span></a>
