@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-labelledby="t d">
+  <title id="t">눈썹을 가리면 어떤 선이 남을까?</title>
+  <desc id="d">첫째 그림은 눈썹과 긴 눈꺼풀 선을 함께 보여 준다. 둘째는 눈썹을 가렸고 셋째는 긴 선만 없앴다.</desc>
+  <defs>
+    <g id="lash">
+      <path fill="#352944" d="M-103 9Q-88 11-79 6Q-30-37 39-19Q68-12 89 16Q54-7 21-5Q-44-6-70 29L-73 24Z"/>
+      <path fill="none" stroke="#5f4055" stroke-linecap="round" stroke-width="4" d="M-65 29Q-13 65 57 32"/>
+    </g>
+    <path id="brow" fill="#65527d" d="M-92-65Q-19-107 77-72Q89-64 79-61Q-20-79-92-65"/>
+    <path id="fold" d="M-65-26Q15-64 75-14" fill="none" stroke="#c85454" stroke-width="6" stroke-linecap="round"/>
+  </defs>
+  <rect width="840" height="310" rx="20" fill="#fbf5f2"/>
+  <path stroke="#ddcfcc" stroke-width="2" d="M280 28V282M560 28V282"/>
+  <g transform="translate(142 140)"><use href="#lash"/><use href="#fold"/><use href="#brow"/></g>
+  <g transform="translate(422 140)"><use href="#lash"/><use href="#fold"/></g>
+  <g transform="translate(702 140)"><use href="#lash"/><use href="#brow"/></g>
+  <g font-family="system-ui, sans-serif" font-size="29" font-weight="600" text-anchor="middle" fill="#352944">
+    <text x="140" y="258">수정 전</text><text x="420" y="258" fill="#9a363e">눈썹 숨김</text><text x="700" y="258">수정 후</text>
+  </g>
+</svg>

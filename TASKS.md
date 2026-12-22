@@ -2,6 +2,12 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
+## Maintenance (2026-12-22) · Live2D facial motion
+
+| ID | Status | Task | Acceptance criteria |
+|---|---|---|---|
+| M-54 | complete | Add the Live2D facial motion study to Research and Home. | Illustrate the lid isolation check and compare partial and full openings under matched inputs. Distinguish simulated motion from device feedback. |
+
 ## Maintenance (2026-12-20) · Full-screen reaction study
 
 | ID | Status | Task | Acceptance criteria |

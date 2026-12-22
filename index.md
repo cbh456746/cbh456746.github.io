@@ -4,9 +4,9 @@ title: Home
 description: BH CHOI의 프로젝트, 탐구, 학습과 취향을 담는 개인 기록 공간.
 home_design: garden
 home_current:
-  task_id: M-53
-  updated_on: '2026-12-20'
-  summary: '공유 화면의 변화에 15초 안에 반응하는 것을 목표로, 중지 알림과 그래프를 읽는 과정을 시험했습니다. 실제 녹화에서 반응을 보류한 장면도 함께 다뤘습니다.'
+  task_id: M-54
+  updated_on: '2026-12-22'
+  summary: 'Live2D 모델에서 눈썹이 두 겹으로 보이던 이유를 찾았습니다. 입을 절반쯤 벌린 순간에 입의 너비와 높이가 어떻게 달라졌는지도 비교했습니다.'
 ---
 
 <section class="home-hero" aria-labelledby="home-title">
@@ -28,6 +28,7 @@ home_current:
 <section class="home-current" aria-labelledby="home-current-title">
   <div class="home-current__heading"><p class="home-kicker">Currently exploring</p><h2 id="home-current-title">지금 만들어가는 것들</h2><p><time datetime="{{ page.home_current.updated_on }}">{{ page.home_current.updated_on | date: '%Y.%m.%d' }}</time><br>{{ page.home_current.summary }}</p></div>
   <div class="home-current__list">
+    <a class="home-project" href="{{ '/research/live2d-round-mouth/' | relative_url }}"><span class="home-project__tag">Research · Live2D</span><h3>눈썹을 껐는데도 선이 남았다 <span aria-hidden="true">↗</span></h3><p>눈꺼풀에 남은 선을 찾아내고, 말할 때 역삼각형으로 벌어지는 입을 둥글게 바꾼 과정입니다.</p><span class="home-project__status">기본 표정과 미소를 각각 41단계로 비교</span></a>
     <a class="home-project" href="{{ '/research/screen-reactions/' | relative_url }}"><span class="home-project__tag">Research · 화면 인식</span><h3>화면을 보고, 언제 말할까? <span aria-hidden="true">↗</span></h3><p>작업이 멈췄다가 다시 끝나는 사이, 로컬 영상 분석기가 어떤 말을 고르고 어떤 반응을 보류했는지 살펴봅니다.</p><span class="home-project__status">4분 50초 영상 · 공유 화면 반응과 지연 측정</span></a>
     <a class="home-project" href="{{ '/research/math-video-review/' | relative_url }}"><span class="home-project__tag">Research · 수학 필기</span><h3>계산을 고친 걸까, 이어 쓴 걸까? <span aria-hidden="true">↗</span></h3><p>아이패드에 적힌 식을 시간순으로 비교하고, 22번에서 두 근을 구하지 않고도 98을 얻은 과정을 따라갑니다.</p><span class="home-project__status">5분 38초 영상 · 22문항 분석과 모델 평가</span></a>
     <a class="home-project" href="{{ '/stock/' | relative_url }}"><span class="home-project__tag">Stock · Stars</span><h3>관심 종목과 분석을 한 화면에 <span aria-hidden="true">↗</span></h3><p>미국 상장 종목의 USD 시세와 차트를 살펴보고, 내 관심 종목을 원하는 순서로 정리하세요.</p><span class="home-project__status">티커 추가·삭제와 순서 편집은 브라우저별로 저장됩니다.</span></a>

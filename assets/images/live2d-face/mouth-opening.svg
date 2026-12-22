@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="840" height="500" role="img" aria-labelledby="t d">
+  <title id="t">같은 입 벌림 입력에서 달라진 모양</title>
+  <desc id="d">기본 표정에서 절반까지 열면 기존 입은 49 곱하기 13, 수정 후에는 24 곱하기 20픽셀이다. 완전히 열면 각각 49 곱하기 21, 34 곱하기 33픽셀이다.</desc>
+  <defs>
+    <linearGradient id="oral" x2="0" y2="1">
+      <stop stop-color="#632b47"/><stop offset=".57" stop-color="#bd5264"/><stop offset=".6" stop-color="#ed8c93"/><stop offset="1" stop-color="#ffc2b1"/>
+    </linearGradient>
+    <path id="rest" fill="none" stroke="#813f51" stroke-linecap="round" stroke-width="10" d="M-43 2Q0-2 43 2"/>
+  </defs>
+  <rect width="840" height="500" rx="20" fill="#faf6f2"/>
+  <rect x="10" y="277" width="820" height="213" rx="15" fill="#eeeaf6"/>
+  <path d="M26 72H814" stroke="#d8c9c7" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" font-size="28" font-weight="600" fill="#352944">
+    <text x="85" y="48">입 벌림</text><text x="238" y="48">0%</text><text x="461" y="48">50%</text><text x="698" y="48">100%</text>
+    <text x="85" y="166">수정 전</text><text x="85" y="386" fill="#594493">수정 후</text>
+    <g font-weight="500" font-size="27">
+      <text x="238" y="253">24 × 3</text><text x="461" y="253">49 × 13</text><text x="698" y="253">49 × 21</text>
+      <text x="238" y="473">24 × 3</text><text x="461" y="473">24 × 20</text><text x="698" y="473">34 × 33</text>
+    </g>
+  </g>
+  <use href="#rest" x="238" y="151"/><use href="#rest" x="238" y="365"/>
+  <g fill="url(#oral)" stroke="#78374c" stroke-width="4" stroke-linejoin="round">
+    <path d="M365 129Q461 139 557 129Q461 225 365 129Z"/>
+    <path d="M602 117Q698 132 794 117Q698 276 602 117Z"/>
+    <ellipse cx="461" cy="365" rx="46" ry="38"/>
+    <ellipse cx="698" cy="365" rx="66" ry="64"/>
+  </g>
+</svg>
