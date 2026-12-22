@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 356" width="640" height="356" role="img" aria-labelledby="title desc" font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+  <title id="title">한 신호로 머리와 상체를 다르게 움직이기</title>
+  <desc id="desc">고개 회전 신호의 좌우 범위 30에 대해 머리는 좌우 24, 상체는 좌우 6으로 설정한다.</desc>
+  <rect width="640" height="356" fill="#f6f5f1" rx="20"/>
+  <g font-size="24" fill="#526076" text-anchor="middle">
+    <text x="205" y="47">왼쪽</text><text x="385" y="47">정면</text><text x="565" y="47">오른쪽</text>
+  </g>
+  <g stroke="#d4d9df" stroke-width="2">
+    <path d="M205 67V325M565 67V325M205 103H565M205 202H565M205 287H565" stroke-dasharray="5 6"/>
+    <path d="M24 151H616"/>
+  </g>
+  <g font-size="27" font-weight="700" fill="#2a384e">
+    <text x="28" y="112">입력</text>
+    <text x="28" y="211" fill="#155948">머리</text>
+    <text x="28" y="296" fill="#573a81">상체</text>
+  </g>
+  <g stroke-width="28" stroke-linecap="butt">
+    <path d="M205 103H565" stroke="#536278"/>
+    <path d="M241 202H529" stroke="#277964"/>
+    <path d="M349 287H421" stroke="#8462af"/>
+  </g>
+  <path d="M385 64V325" stroke="#26354a" stroke-width="2"/>
+  <g fill="#fff"><circle cx="385" cy="103" r="6"/><circle cx="385" cy="202" r="6"/><circle cx="385" cy="287" r="6"/></g>
+  <g fill="#23324a" font-size="24" font-weight="700" text-anchor="end">
+    <text x="194" y="111">−30</text><text x="230" y="210">−24</text><text x="338" y="295">−6</text>
+  </g>
+  <g fill="#23324a" font-size="24" font-weight="700">
+    <text x="575" y="111">+30</text><text x="540" y="210">+24</text><text x="432" y="295">+6</text>
+  </g>
+</svg>

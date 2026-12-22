@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="624" viewBox="0 0 640 624" role="img" aria-labelledby="title description" font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+  <title id="title">두 가지 원화로 시작하는 아바타 제작</title>
+  <desc id="description">정면 원화에서 파츠를 추출하거나 레이어의 배치를 확인한다. 그다음 움직임과 얼굴 추적을 연결하고, 재생 검사 후 모델과 수정용 파일을 저장한다.</desc>
+  <rect width="640" height="624" fill="#f6f5f1" rx="20"/>
+  <g fill="none" stroke="#536278" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M166 184v21q0 13 13 13h282q13 0 13-13v-21M320 218v36m-8-8 8 8 8-8M320 352v40m-8-8 8 8 8-8M320 486v38m-8-8 8 8 8-8"/>
+  </g>
+  <rect x="24" y="24" width="284" height="164" rx="15" fill="#e1eee9"/>
+  <rect x="332" y="24" width="284" height="164" rx="15" fill="#ece6f7"/>
+  <g text-anchor="middle" font-weight="700" font-size="29">
+    <text x="166" y="73" fill="#155948">정면 원화 한 장</text>
+    <text x="474" y="73" fill="#573a81">레이어 여러 장</text>
+  </g>
+  <g fill="#2b3647" font-size="24" text-anchor="middle">
+    <text x="166" y="120">눈·입·턱 위치 측정</text>
+    <text x="166" y="156">움직일 파츠 추출</text>
+    <text x="474" y="120">원래 위치에 합성</text>
+    <text x="474" y="156">겹침과 움직임 결정</text>
+  </g>
+  <g fill="white" stroke="#cbd2da" stroke-width="2">
+    <rect x="24" y="264" width="592" height="88" rx="14"/>
+    <rect x="24" y="400" width="592" height="86" rx="14"/>
+  </g>
+  <rect x="24" y="534" width="592" height="68" rx="14" fill="#26354a"/>
+  <g font-size="26" font-weight="700" fill="#23324a">
+    <text x="50" y="317">리깅</text>
+    <text x="50" y="452">재생 검사</text>
+    <text x="50" y="577" fill="#ffffff">결과물</text>
+  </g>
+  <g font-size="24" fill="#36455c">
+    <text x="212" y="317">파츠에 움직임과 추적 신호 연결</text>
+    <text x="212" y="452">정지 자세와 연속 동작 비교</text>
+    <text x="212" y="577" fill="#ffffff">VTS용 ZIP · PSD · 검수 영상</text>
+  </g>
+</svg>

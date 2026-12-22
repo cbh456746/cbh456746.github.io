@@ -2,10 +2,11 @@
 
 Status labels: `planned`, `in progress`, `blocked`, `complete`.
 
-## Maintenance (2026-12-22) · Live2D facial motion
+## Maintenance (2026-12-22) · Live2D production workflow
 
 | ID | Status | Task | Acceptance criteria |
 |---|---|---|---|
+| M-55 | complete | Reframe the Live2D article and Home entry around avatar production automation. | Preserve the article URL, compare portrait and layered inputs, explain the roles of the creator, Codex and local tools, and distinguish replay checks from live tracking. |
 | M-54 | complete | Add the Live2D facial motion study to Research and Home. | Illustrate the lid isolation check and compare partial and full openings under matched inputs. Distinguish simulated motion from device feedback. |
 
 ## Maintenance (2026-12-20) · Full-screen reaction study
